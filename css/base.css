@@ -422,6 +422,25 @@ a:hover {
   }
 }
 
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  padding: var(--espaco-xs) var(--espaco-sm);
+  border-radius: var(--raio-full);
+  background-color: var(--cor-primaria-container);
+  color: var(--cor-sobre-primaria-container);
+  font-family: var(--fonte-codigo);
+  font-size: var(--texto-label-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill-neutral {
+  background-color: var(--cor-superficie-media);
+  color: var(--cor-sobre-superficie);
+}
+
 /* Rodapé */
 .site-footer {
   position: relative;

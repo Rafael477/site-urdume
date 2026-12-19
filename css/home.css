@@ -351,17 +351,6 @@ body.reduced-motion .hero-logo-glow {
   padding: var(--espaco-lg);
 }
 
-.section-kicker {
-  display: block;
-  margin-bottom: var(--espaco-sm);
-  font-family: var(--fonte-codigo);
-  font-size: var(--texto-label-sm);
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--cor-primaria);
-}
-
 .summary-list {
   list-style: none;
   margin: 0;
@@ -388,35 +377,6 @@ body.reduced-motion .hero-logo-glow {
 
 .summary-role {
   font-size: var(--texto-label-sm);
-  color: var(--cor-sobre-superficie-suave);
-}
-
-/* Seções */
-.page-section {
-  padding-block: var(--espaco-section);
-  border-top: 1px solid var(--cor-borda);
-}
-
-.section-title {
-  margin: 0 0 var(--espaco-sm);
-  font-family: var(--fonte-display);
-  font-size: var(--texto-headline-lg-mobile);
-  line-height: var(--linha-headline-lg-mobile);
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--cor-primaria);
-}
-
-@media (min-width: 768px) {
-  .section-title {
-    font-size: var(--texto-headline-lg);
-    line-height: var(--linha-headline-lg);
-  }
-}
-
-.section-lead {
-  margin: 0;
-  max-width: 62ch;
   color: var(--cor-sobre-superficie-suave);
 }
 

@@ -1,44 +1,4 @@
 /* Página de Documentação */
-.docs-hero {
-  padding-block: var(--espaco-xl) var(--espaco-section);
-}
-
-@media (min-width: 1024px) {
-  .docs-hero {
-    padding-block: var(--espaco-section) var(--espaco-section);
-  }
-}
-
-.docs-hero-frame {
-  border-left: 2px solid var(--cor-sobre-superficie);
-  border-bottom: 2px solid var(--cor-sobre-superficie);
-  padding-left: var(--espaco-md);
-  padding-bottom: var(--espaco-xl);
-  padding-top: var(--espaco-sm);
-}
-
-@media (min-width: 768px) {
-  .docs-hero-frame {
-    padding-left: var(--espaco-xl);
-  }
-}
-
-.docs-title {
-  margin: 0 0 var(--espaco-md);
-  font-family: var(--fonte-display);
-  font-size: var(--texto-display-lg-mobile);
-  line-height: var(--linha-display-lg-mobile);
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--cor-primaria);
-}
-
-@media (min-width: 768px) {
-  .docs-title {
-    font-size: var(--texto-display-lg);
-    line-height: var(--linha-display-lg);
-  }
-}
 
 /* Destaque do pacote mais recente */
 .package-card {
@@ -66,25 +26,6 @@
   align-items: center;
   gap: var(--espaco-sm);
   margin-bottom: var(--espaco-sm);
-}
-
-.pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espaco-xs);
-  padding: var(--espaco-xs) var(--espaco-sm);
-  border-radius: var(--raio-full);
-  background-color: var(--cor-primaria-container);
-  color: var(--cor-sobre-primaria-container);
-  font-family: var(--fonte-codigo);
-  font-size: var(--texto-label-sm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.pill-neutral {
-  background-color: var(--cor-superficie-media);
-  color: var(--cor-sobre-superficie);
 }
 
 .package-name {

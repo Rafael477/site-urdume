@@ -1,27 +1,4 @@
 /* Página de Versões e destaque de novidades */
-.versions-hero {
-  padding-block: var(--espaco-xl) var(--espaco-lg);
-}
-
-@media (min-width: 1024px) {
-  .versions-hero {
-    padding-block: var(--espaco-section) var(--espaco-xl);
-  }
-}
-
-.versions-hero-frame {
-  border-left: 2px solid var(--cor-sobre-superficie);
-  border-bottom: 2px solid var(--cor-sobre-superficie);
-  padding-left: var(--espaco-md);
-  padding-bottom: var(--espaco-xl);
-  padding-top: var(--espaco-sm);
-}
-
-@media (min-width: 768px) {
-  .versions-hero-frame {
-    padding-left: var(--espaco-xl);
-  }
-}
 
 /* Barra de busca */
 .search-bar {

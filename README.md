@@ -14,16 +14,16 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 
 ## Funcionalidades
 
-- **Página inicial acessível:** apresenta o Urdume em linguagem simples, com termos técnicos explicados na primeira ocorrência, abertura com ondas animadas e moldura editorial.
+- **Página inicial acessível:** apresenta o Urdume em linguagem simples, com termos técnicos explicados na primeira ocorrência, abertura com ondas animadas, logo 3D interativa com brilho dinâmico e moldura editorial.
 - **Conversa demonstrativa:** mostra um pedido virando especificação e depois código em até 20 segundos, com controles de pausar, continuar, repetir e ler o texto completo.
-- **Seis etapas no tear:** percorre *Por quê*, *O quê*, *Regras*, *Como*, *Visual* e *Construção* em um tear interativo de cinco fios verticais.
-- **Tema claro e escuro:** segue a preferência do aparelho na primeira visita e salva a escolha apenas no navegador, incluindo o painel de conversa demonstrativa.
-- **Controle de movimento:** botão global no cabeçalho para pausar ou retomar todas as animações e respeito imediato à preferência de menos movimento do aparelho.
+- **Seis etapas no tear:** percorre *Por quê*, *O quê*, *Regras*, *Como*, *Visual* e *Construção* em um tear interativo de cinco fios verticais, ativável por clique, toque, hover ou rolagem central.
+- **Tema claro e escuro:** segue a preferência do aparelho na primeira visita e salva a escolha apenas no navegador, adaptando logos, capturas reais e painel de conversa demonstrativa.
+- **Controle de movimento:** botões compactos de ícone no cabeçalho para pausar/retomar todas as animações e alternar tema em qualquer tela, com respeito imediato à preferência de menos movimento do aparelho.
 - **Fontes e ícones locais:** tipografia condensada, serifada, monoespaçada e ícones em arquivos `woff2` servidos pelo próprio site, sem depender de servidores externos.
-- **Documentação e downloads:** destaque do pacote oficial `urdume-v6_1_0.zip` com aviso e cópia de endereço para quem está no celular, pré-requisitos, primeiros passos numerados e estante de ebooks (manual em PDF e livro *guIA* em preparação).
+- **Documentação e downloads:** destaque do pacote oficial `urdume-v6_1_0.zip` com aviso e cópia de endereço para quem está no celular, pré-requisitos, primeiros passos numerados e estante de ebooks com capas oficiais em 3D e brilho interativo.
 - **Histórico de versões e publicação segura:** página de versões com linha do tempo vertical, ordenação numérica, busca por palavra, destaque da última versão na página inicial a partir de `data/versions.json` e validação automática de links públicos antes do deploy no GitHub Pages.
-- **Recursos e demonstração da Central:** página dedicada apresentando *Planejar*, *Acompanhar*, *Assistir* e *Aprender* em abas navegáveis por mouse e teclado, mantendo todas as descrições legíveis mesmo sem JavaScript.
-- **FAQ, Sobre, Erro 404 e prévia social:** perguntas frequentes expansíveis por clique ou teclado (com resumo de 3 dúvidas na página inicial), página institucional com autoria, história do nome, curso e licença Apache 2.0, página 404 bem-humorada e metadados Open Graph/`twitter:card` nas 6 páginas públicas.
+- **Recursos e demonstração da Central:** página dedicada apresentando *Planejar*, *Acompanhar*, *Assistir* e *Aprender* em abas navegáveis por mouse e teclado, com capturas reais (claro/escuro) e galeria ampliada com zoom animado.
+- **FAQ, Sobre, Erro 404 e prévia social:** perguntas frequentes expansíveis por clique ou teclado (com resumo de 3 dúvidas na página inicial), página institucional com cartão e foto do autor, história do nome, curso e licença Apache 2.0, página 404 bem-humorada, rodapé renovado e metadados Open Graph/`twitter:card` nas 6 páginas públicas.
 
 ## Tecnologias
 
@@ -35,10 +35,10 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 
 ## Estrutura do projeto
 
-    assets/            # logo, ícone do navegador e fontes/ícones locais em woff2
+    assets/            # logos claro/escuro, ícone, fontes locais em woff2 e images/ (capturas, capas e foto)
     css/               # tokens visuais e folhas de estilo responsivas
     data/              # arquivo único de versões (versions.json)
-    js/                # tema, movimento, downloads, busca e carregamento de versões
+    js/                # tema, movimento, logo e capas 3D, galeria com zoom, downloads e versões
     scripts/           # validador pré-publicação (schema e links públicos)
     tests/             # testes automatizados em Python e Node.js
     404.html           # página de erro para endereços inexistentes
@@ -67,7 +67,7 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 
 ## Versão atual
 
-1.0.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+1.1.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Este projeto foi criado com Urdume
 

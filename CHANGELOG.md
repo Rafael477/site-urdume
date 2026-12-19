@@ -2,6 +2,28 @@
 
 Todas as mudanças relevantes deste projeto são registradas aqui.
 
+## [1.1.0] - 2026-12-19
+
+### Adicionado
+
+- Capturas reais em WebP (nos modos claro e escuro) das quatro ferramentas da Central (*Planejar*, *Acompanhar*, *Assistir* e *Aprender*), exibidas automaticamente conforme o tema escolhido na página inicial e em Recursos.
+- Logo 3D interativa ao lado do grande título **URDUME** na abertura do site, com brilho traseiro verde-jade dinâmico que acompanha o movimento do mouse ou do dedo (respeitando menos movimento e o botão de pausar animações).
+- Galeria ampliada com animação de zoom (lightbox) ao clicar em qualquer captura na página de Recursos, com navegação circular por botões, setas do teclado, deslize lateral no celular e tecla `Esc`.
+- Capas oficiais em WebP dos ebooks (*Manual do Urdume v6.1.0* e *Vibe Coding Sensato: guIA do Desenvolvedor Moderno*) na estante da Documentação, com efeito 3D, brilho traseiro dinâmico e reflexo sobre a capa.
+- Fios interativos no tear da seção **Como o tecido ganha forma**: passar o mouse ou tocar em qualquer faixa ativa o cartão correspondente, com destaque visual ampliado para a etapa ativa.
+- Cartão de destaque do criador com retrato otimizado na página Sobre e atalhos para o Curso em Vídeo e o GitHub.
+
+### Alterado
+
+- Rodapé redesenhado em todas as páginas, com borda verde-jade, grade responsiva de três colunas, crédito ao autor e selo **Vida longa e próspera 🖖**.
+- Botões de pausar animações e alternar tema convertidos em controles compactos apenas com ícones em todos os tamanhos de tela, mantendo rótulos acessíveis e dicas ao passar o mouse.
+
+### Corrigido
+
+- Logos clara e escura estavam invertidas em relação ao fundo da página; corrigidas para manter alto contraste tanto no modo claro quanto no escuro em todas as páginas.
+- Espaçamento superior excessivo no modo smartphone e quebra do menu no cabeçalho corrigidos, com título e logo 3D lado a lado e navegação horizontal em linha única.
+- Gatilho de rolagem da seção **Como o tecido ganha forma** ajustado para ativar as etapas perto do centro vertical da tela, em vez da borda inferior.
+
 ## [1.0.0] - 2026-12-19
 
 ### Adicionado

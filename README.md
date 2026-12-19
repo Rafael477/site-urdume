@@ -18,6 +18,7 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 - **Tema claro e escuro:** segue a preferência do aparelho na primeira visita e salva a escolha apenas no navegador, incluindo o painel de conversa demonstrativa.
 - **Controle de movimento:** botão global no cabeçalho para pausar ou retomar todas as animações e respeito imediato à preferência de menos movimento do aparelho.
 - **Fontes e ícones locais:** tipografia condensada, serifada, monoespaçada e ícones em arquivos `woff2` servidos pelo próprio site, sem depender de servidores externos.
+- **Documentação e downloads:** destaque do pacote oficial `urdume-v6_1_0.zip` com aviso e cópia de endereço para quem está no celular, pré-requisitos, primeiros passos numerados e estante de ebooks (manual em PDF e livro *guIA* em preparação).
 
 ## Tecnologias
 
@@ -29,11 +30,12 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 
 ## Estrutura do projeto
 
-    assets/      # logo, ícone do navegador e fontes/ícones locais em woff2
-    css/         # tokens visuais e folhas de estilo responsivas
-    js/          # alternância de tema, controle de movimento e interações
-    tests/       # testes automatizados em Python e Node.js
-    index.html   # página inicial
+    assets/            # logo, ícone do navegador e fontes/ícones locais em woff2
+    css/               # tokens visuais e folhas de estilo responsivas
+    js/                # alternância de tema, controle de movimento e interações
+    tests/             # testes automatizados em Python e Node.js
+    documentacao.html  # pré-requisitos, primeiros passos, pacote e estante de ebooks
+    index.html         # página inicial
 
 ## Como rodar
 

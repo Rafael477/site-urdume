@@ -285,61 +285,136 @@
 .book-cover-wrap {
   display: flex;
   justify-content: center;
-  padding-block: var(--espaco-sm);
+  padding-block: var(--espaco-md);
+}
+
+.book-3d-stage {
+  --tilt-x: 0deg;
+  --tilt-y: -6deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0.45;
+  position: relative;
+  width: 224px;
+  aspect-ratio: 592 / 840;
+  perspective: 960px;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.book-card--alt .book-3d-stage {
+  --tilt-y: 6deg;
+}
+
+.book-glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 28px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(106, 191, 168, 0.72) 0%,
+    rgba(35, 132, 103, 0.36) 42%,
+    rgba(47, 111, 94, 0) 74%
+  );
+  opacity: var(--glow-opacity);
+  filter: blur(22px);
+  transition: opacity 0.25s ease;
+}
+
+:root[data-theme='dark'] .book-glow {
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(106, 191, 168, 0.85) 0%,
+    rgba(35, 132, 103, 0.48) 44%,
+    rgba(27, 106, 83, 0) 76%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .book-glow {
+    background: radial-gradient(
+      circle at var(--glow-x) var(--glow-y),
+      rgba(106, 191, 168, 0.85) 0%,
+      rgba(35, 132, 103, 0.48) 44%,
+      rgba(27, 106, 83, 0) 76%
+    );
+  }
 }
 
 .book-cover {
-  width: 196px;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--raio-xs) var(--raio-md) var(--raio-md) var(--raio-xs);
-  border: 1px solid var(--cor-borda-foco);
-  border-left: 8px solid var(--cor-primaria);
-  background: linear-gradient(
-    145deg,
-    var(--cor-superficie) 0%,
-    var(--cor-primaria-container) 100%
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 12px 12px 3px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cor-primaria) 35%, var(--cor-borda));
+  border-left: 7px solid #1b4d3e;
+  background-color: #faf9f5;
+  box-shadow:
+    6px 10px 22px rgba(15, 38, 31, 0.22),
+    2px 2px 0 rgba(250, 249, 245, 0.9),
+    4px 3px 0 rgba(215, 212, 204, 0.8);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+  will-change: transform;
+}
+
+.book-3d-stage.is-interacting .book-cover {
+  transition: transform 0.08s linear;
+  box-shadow:
+    12px 20px 34px rgba(15, 38, 31, 0.32),
+    2px 2px 0 rgba(250, 249, 245, 0.9),
+    4px 3px 0 rgba(215, 212, 204, 0.8);
+}
+
+:root[data-theme='dark'] .book-cover {
+  box-shadow:
+    8px 14px 28px rgba(0, 0, 0, 0.5),
+    2px 2px 0 rgba(235, 232, 224, 0.85),
+    4px 3px 0 rgba(160, 158, 150, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .book-cover {
+    box-shadow:
+      8px 14px 28px rgba(0, 0, 0, 0.5),
+      2px 2px 0 rgba(235, 232, 224, 0.85),
+      4px 3px 0 rgba(160, 158, 150, 0.55);
+  }
+}
+
+.book-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.book-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0) 64%
   );
-  color: var(--cor-sobre-primaria-container);
-  padding: var(--espaco-lg) var(--espaco-md);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transform: rotate(-2.5deg);
-  transition: transform var(--tempo-entrada) var(--curva-entrada),
-    border-color var(--tempo-estado) var(--curva-estado);
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-.book-card--alt .book-cover {
-  transform: rotate(2.5deg);
-}
-
-.book-card:hover .book-cover,
-.book-card:focus-within .book-cover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.book-cover-kicker {
-  font-family: var(--fonte-codigo);
-  font-size: var(--texto-label-sm);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--cor-primaria);
-}
-
-.book-cover-title {
-  font-family: var(--fonte-display);
-  font-size: var(--texto-headline-md);
-  line-height: 1.05;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--cor-sobre-primaria-container);
-}
-
-.book-cover-author {
-  font-family: var(--fonte-codigo);
-  font-size: var(--texto-label-sm);
-  color: var(--cor-sobre-primaria-container);
+.book-3d-stage.is-interacting .book-sheen {
+  opacity: 1;
 }
 
 .book-info h3 {

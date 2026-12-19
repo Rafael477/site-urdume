@@ -1,0 +1,28 @@
+{
+  "versoes": [
+    {
+      "numero": "6.1.0",
+      "data": "2026-12-18",
+      "pacote": "https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip",
+      "manual": "https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/manual-urdume-v6_1_0.pdf",
+      "mudancas": {
+        "adicionado": [
+          "Verificação automática de cobertura entre requisitos, critérios de aceitação, testes e alterações no código.",
+          "Identificação individual de cada critério de aceitação e tabela ligando cada critério ao seu teste.",
+          "Revisão do código antes do teste guiado para localizar problemas de segurança, erros não tratados e código desnecessário.",
+          "Fluxo guiado para publicar a aplicação na internet com conferência do endereço final.",
+          "Opção de incluir uma captura da tela principal no README da aplicação."
+        ],
+        "alterado": [
+          "Regras principais mais enxutas para economizar contexto durante as conversas com agentes.",
+          "Skills de implementação, preparação e aprendizado reorganizadas em arquivos menores carregados sob demanda.",
+          "Pacote compactado com metade do tamanho: o manual em PDF fica disponível na página de lançamentos e no próprio site."
+        ],
+        "corrigido": [
+          "Duas ilustrações do planejador no manual que mostravam telas antigas em vez das fases preenchidas.",
+          "Revisão completa do manual, recurso por recurso, com atualização de instruções e novas ilustrações."
+        ]
+      }
+    }
+  ]
+}

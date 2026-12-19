@@ -39,9 +39,9 @@
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a class="nav-link" href="index.html">Início</a>
-        <a class="nav-link" href="index.html#metodo">Método</a>
         <a class="nav-link" href="index.html#recursos">Recursos</a>
         <a class="nav-link" href="documentacao.html" aria-current="page">Documentação</a>
+        <a class="nav-link" href="versoes.html">Versões</a>
       </nav>
 
       <div class="header-actions">
@@ -75,7 +75,7 @@
           <div class="package-card" aria-labelledby="package-title">
             <div>
               <div class="package-meta">
-                <span class="pill-badge">Versão v6.1.0</span>
+                <span id="package-version-badge" class="pill-badge">Versão v6.1.0</span>
                 <span class="pill-badge pill-neutral">Pacote oficial (.zip)</span>
               </div>
               <h2 id="package-title" class="package-name">urdume-v6_1_0.zip</h2>
@@ -91,7 +91,7 @@
                 href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
               >
                 <span class="material-symbols-outlined" aria-hidden="true">download</span>
-                <span>Baixar pacote v6.1.0</span>
+                <span id="package-download-label">Baixar pacote v6.1.0</span>
               </a>
               <span class="external-note">Download direto do lançamento no GitHub</span>
             </div>
@@ -245,7 +245,7 @@
                 </div>
                 <div>
                   <dt>Versão</dt>
-                  <dd>v6.1.0</dd>
+                  <dd id="manual-version-value">v6.1.0</dd>
                 </div>
                 <div>
                   <dt>Páginas</dt>
@@ -258,6 +258,7 @@
               </dl>
 
               <a
+                id="manual-download-link"
                 class="btn btn-primary"
                 href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/manual-urdume-v6_1_0.pdf"
                 target="_blank"
@@ -328,5 +329,6 @@
   </footer>
 
   <script type="module" src="js/docs.js"></script>
+  <script type="module" src="js/versions-ui.js"></script>
 </body>
 </html>

@@ -35,12 +35,21 @@ class InnerPagesTests(unittest.TestCase):
             self.assertNotIn(f'{marker} hidden', html)
             self.assertIn(f'<h3>{label}</h3>', html)
 
-    def test_recursos_possui_espacos_reservados_com_alt(self):
+    def test_recursos_possui_capturas_claro_escuro_com_alt(self):
         html = self.pages['recursos.html']
-        for label in ['Planejador', 'Central de Ferramentas', 'Árvore de aprendizado']:
-            self.assertIn(f'Espaço reservado para captura real', html)
-            self.assertIn(label, html)
-        self.assertGreaterEqual(html.count('class="image-placeholder" role="img" aria-label='), 3)
+        for name in [
+            'captura-planejador',
+            'captura-central',
+            'captura-assistir',
+            'captura-arvore-aprendizado',
+        ]:
+            for suffix in ['', '-dark']:
+                rel = f'assets/images/{name}{suffix}.webp'
+                self.assertIn(f'src="{rel}"', html)
+                self.assertTrue((APP_ROOT / rel).is_file(), f'imagem ausente: {rel}')
+        self.assertGreaterEqual(html.count('class="capture-img capture-img-light"'), 4)
+        self.assertGreaterEqual(html.count('class="capture-img capture-img-dark"'), 4)
+        self.assertNotIn('class="image-placeholder"', html)
 
     def test_navegacao_conecta_todas_as_paginas_publicas(self):
         expected_links = [

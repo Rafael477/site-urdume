@@ -148,9 +148,12 @@ export function initMotion() {
 
   const syncGlobalButton = (paused) => {
     if (globalBtn && globalIcon && globalLabel) {
+      const label = paused ? 'Retomar animações' : 'Pausar animações';
       globalBtn.setAttribute('aria-pressed', String(paused));
+      globalBtn.setAttribute('aria-label', label);
+      globalBtn.setAttribute('title', label);
       globalIcon.textContent = paused ? 'replay' : 'pause_circle';
-      globalLabel.textContent = paused ? 'Retomar animações' : 'Pausar animações';
+      globalLabel.textContent = label;
     }
   };
 

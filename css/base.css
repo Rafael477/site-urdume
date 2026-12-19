@@ -213,6 +213,26 @@ a:hover {
   gap: var(--espaco-xs);
 }
 
+.header-actions .btn-control {
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  padding: 0;
+  justify-content: center;
+}
+
+#motion-label,
+#theme-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (max-width: 767px) {
   .header-inner {
     gap: var(--espaco-xs) var(--espaco-sm);
@@ -238,16 +258,6 @@ a:hover {
     min-height: var(--alvo-toque);
     padding-inline: var(--espaco-sm);
     white-space: nowrap;
-  }
-
-  .header-actions .btn-control {
-    min-height: var(--alvo-toque);
-    padding-inline: var(--espaco-sm);
-  }
-
-  #motion-label,
-  #theme-label {
-    display: none;
   }
 }
 

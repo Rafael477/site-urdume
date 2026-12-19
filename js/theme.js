@@ -42,13 +42,12 @@ function updateThemeButton(theme) {
   if (!button || !icon || !label) return;
 
   const isDark = theme === 'dark';
+  const ariaLabel = isDark ? 'Mudar para fundo claro' : 'Mudar para fundo escuro';
   label.textContent = isDark ? 'Claro' : 'Escuro';
   icon.textContent = isDark ? 'lightbulb' : 'dark_mode';
   button.setAttribute('aria-pressed', String(isDark));
-  button.setAttribute(
-    'aria-label',
-    isDark ? 'Mudar para fundo claro' : 'Mudar para fundo escuro'
-  );
+  button.setAttribute('aria-label', ariaLabel);
+  button.setAttribute('title', ariaLabel);
 }
 
 export function initTheme() {

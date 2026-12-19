@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre o Urdume — urdume.dev</title>
+  <meta name="description" content="Quem criou o Urdume, a história do nome, o curso Vibe Coding Sensato, a licença Apache 2.0 e as regras de uso do nome e do símbolo.">
+  <meta property="og:title" content="Sobre o Urdume — urdume.dev">
+  <meta property="og:description" content="Quem criou o Urdume, a história do nome, o curso Vibe Coding Sensato, a licença Apache 2.0 e as regras de uso do nome e do símbolo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://urdume.dev/sobre.html">
+  <meta property="og:image" content="https://urdume.dev/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/source-code-pro/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('urdume-tema');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        /* armazenamento indisponível */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo brand-logo-light" src="assets/logo-header.png" width="32" height="32" alt="Símbolo do Urdume">
+        <img class="brand-logo brand-logo-dark" src="assets/logo-header-dark.png" width="32" height="32" alt="Símbolo do Urdume">
+        <span class="brand-name">URDUME</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="recursos.html">Recursos</a>
+        <a class="nav-link" href="documentacao.html">Documentação</a>
+        <a class="nav-link" href="versoes.html">Versões</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="sobre.html" aria-current="page">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggle-motion-btn" class="btn btn-control" type="button" aria-pressed="false">
+          <span id="motion-icon" class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+          <span id="motion-label">Pausar animações</span>
+        </button>
+
+        <button id="toggle-theme-btn" class="btn btn-control" type="button" aria-label="Alternar entre fundo claro e escuro">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div id="reading-fill" class="reading-fill"></div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="inner-hero">
+      <div class="container">
+        <div class="inner-hero-frame">
+          <span class="section-kicker">Propósito e créditos</span>
+          <h1 class="section-title">Sobre o Urdume</h1>
+          <p class="section-lead">
+            Um <strong>scaffold</strong> aberto para democratizar a criação de pequenos sistemas coerentes e ensinar enquanto se constrói.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="about-grid">
+          <article class="about-card">
+            <h2>Quem criou</h2>
+            <p>O Urdume foi criado pelo professor <strong>Gustavo Guanabara</strong>, fundador do canal <strong>Curso em Vídeo</strong> no YouTube.</p>
+            <p>O projeto nasceu para ajudar alunos e curiosos a sair da tentativa e erro e trabalhar com agentes de IA com clareza, método e documentação simples.</p>
+          </article>
+
+          <article class="about-card">
+            <h2>A história do nome</h2>
+            <p>No tear, o <strong>urdume</strong> são os fios esticados antes de tecer: a estrutura que sustenta o tecido. Aqui, a especificação é o urdume, e o código é a trama tecida sobre ela.</p>
+            <p>E, claro, professor que é professor não desperdiça um trocadilho: repare no <em>"you're doomed"</em> escondido no nome.</p>
+          </article>
+
+          <article class="about-card">
+            <h2>O curso</h2>
+            <p>O Urdume acompanha o curso <strong>Vibe coding sensato: o guIA do desenvolvedor moderno</strong>, criado junto com a comunidade do Curso em Vídeo.</p>
+            <p>A ideia é unir a liberdade de criar conversando com agentes ao cuidado de planejar, revisar e entender o que foi construído.</p>
+          </article>
+
+          <article class="about-card">
+            <h2>Licença e uso do nome e símbolo</h2>
+            <p>O Urdume é livre para usar, estudar, modificar e compartilhar, inclusive em projetos comerciais, sob a <a href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>.</p>
+            <p>O projeto que você cria em <code>app/</code> é seu. Ao redistribuir o Urdume, mantenha os arquivos <code>LICENSE</code> e <code>NOTICE</code> e indique o que mudou.</p>
+            <p><strong>Nome e símbolo:</strong> a licença não dá direito de usar o nome "Urdume" nem o símbolo como se fossem seus. Use-os para indicar que o projeto foi criado com o Urdume.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="recursos.html">Recursos</a>
+        <a class="footer-link" href="documentacao.html">Documentação</a>
+        <a class="footer-link" href="versoes.html">Versões</a>
+        <a class="footer-link" href="faq.html">FAQ</a>
+        <a class="footer-link" href="sobre.html">Sobre</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>
+      </div>
+      <p class="footer-greeting">Vida longa e próspera</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

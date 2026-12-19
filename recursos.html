@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos e Central de Ferramentas — Urdume | urdume.dev</title>
+  <meta name="description" content="Conheça os recursos do Urdume e explore a demonstração das quatro ferramentas da Central: Planejar, Acompanhar, Assistir e Aprender.">
+  <meta property="og:title" content="Recursos e Central de Ferramentas — Urdume">
+  <meta property="og:description" content="Conheça os recursos do Urdume e explore a demonstração das quatro ferramentas da Central: Planejar, Acompanhar, Assistir e Aprender.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://urdume.dev/recursos.html">
+  <meta property="og:image" content="https://urdume.dev/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/source-code-pro/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('urdume-tema');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        /* armazenamento indisponível */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo brand-logo-light" src="assets/logo-header.png" width="32" height="32" alt="Símbolo do Urdume">
+        <img class="brand-logo brand-logo-dark" src="assets/logo-header-dark.png" width="32" height="32" alt="Símbolo do Urdume">
+        <span class="brand-name">URDUME</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="recursos.html" aria-current="page">Recursos</a>
+        <a class="nav-link" href="documentacao.html">Documentação</a>
+        <a class="nav-link" href="versoes.html">Versões</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="sobre.html">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggle-motion-btn" class="btn btn-control" type="button" aria-pressed="false">
+          <span id="motion-icon" class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+          <span id="motion-label">Pausar animações</span>
+        </button>
+
+        <button id="toggle-theme-btn" class="btn btn-control" type="button" aria-label="Alternar entre fundo claro e escuro">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div id="reading-fill" class="reading-fill"></div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="inner-hero">
+      <div class="container">
+        <div class="inner-hero-frame">
+          <span class="section-kicker">Como funciona por dentro</span>
+          <h1 class="section-title">Recursos e Central de Ferramentas</h1>
+          <p class="section-lead">
+            O Urdume é um <strong>scaffold</strong> local (fica na sua pasta do projeto e não roda junto com o app publicado). Ele reúne quatro ferramentas na página <code>tools/central.html</code> para guiar do primeiro rascunho ao aprendizado contínuo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="central-heading">
+      <div class="container">
+        <span class="section-kicker">Demonstração interativa</span>
+        <h2 id="central-heading" class="section-title">As quatro abas da Central</h2>
+        <p class="section-lead">
+          Alterne entre <strong>Planejar</strong>, <strong>Acompanhar</strong>, <strong>Assistir</strong> e <strong>Aprender</strong> (com o mouse ou com as setas do teclado). Mesmo sem JavaScript, todas as descrições ficam visíveis abaixo.
+        </p>
+
+        <div class="central-demo">
+          <div id="central-tablist" class="tablist" role="tablist" aria-label="Ferramentas da Central" hidden>
+            <button id="tab-planejar" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-planejar">Planejar</button>
+            <button id="tab-acompanhar" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-acompanhar">Acompanhar</button>
+            <button id="tab-assistir" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-assistir">Assistir</button>
+            <button id="tab-aprender" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-aprender">Aprender</button>
+          </div>
+
+          <div class="tab-panels">
+            <section id="panel-planejar" class="tab-panel" role="tabpanel" aria-labelledby="tab-planejar">
+              <div>
+                <span class="section-kicker">Aba 1 · Sem página em branco</span>
+                <h3>Planejar</h3>
+                <p>Formulário local que faz perguntas em linguagem simples para preparar cada fase da definição (Por quê, O quê, Regras, Como e Visual) e gera o texto pronto para colar na conversa com o agente.</p>
+                <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real do Planejador do Urdume">
+                  <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                  <span>Captura real em breve · Planejador</span>
+                </div>
+              </div>
+              <div class="sim-screen" aria-label="Exemplo simulado da aba Planejar">
+                <span class="sim-screen-title">central · aba planejar</span>
+                <ul>
+                  <li>Fase 1 — Por quê: problema e objetivos</li>
+                  <li>Fase 2 — O quê: personas e caminhos</li>
+                  <li>Fase 3 — Regras: princípios inegociáveis</li>
+                  <li>Fase 4 — Como: tecnologia e riscos</li>
+                  <li>Fase 5 — Visual: identidade e telas</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="panel-acompanhar" class="tab-panel" role="tabpanel" aria-labelledby="tab-acompanhar">
+              <div>
+                <span class="section-kicker">Aba 2 · Andamento à vista</span>
+                <h3>Acompanhar</h3>
+                <p>Mostra o painel do projeto atualizado nos marcos do fluxo: documentos aprovados, tarefas concluídas, decisões registradas e últimos pontos de restauração.</p>
+                <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real da Central de Ferramentas do Urdume">
+                  <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                  <span>Captura real em breve · Central</span>
+                </div>
+              </div>
+              <div class="sim-screen" aria-label="Exemplo simulado da aba Acompanhar">
+                <span class="sim-screen-title">central · aba acompanhar</span>
+                <ul>
+                  <li>Definição: concluída e aprovada</li>
+                  <li>Feature ativa: progresso por tarefas</li>
+                  <li>Testes: todos os critérios verificados</li>
+                  <li>Pontos de restauração: sincronizados</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="panel-assistir" class="tab-panel" role="tabpanel" aria-labelledby="tab-assistir">
+              <div>
+                <span class="section-kicker">Aba 3 · O agora e o histórico</span>
+                <h3>Assistir</h3>
+                <p>Exibe em destaque o que o agente está fazendo neste momento — e quando está esperando uma resposta sua — junto com o registro simples de tudo o que já ficou pronto.</p>
+              </div>
+              <div class="sim-screen" aria-label="Exemplo simulado da aba Assistir">
+                <span class="sim-screen-title">central · aba assistir</span>
+                <ul>
+                  <li>Agora: conferindo os testes automatizados</li>
+                  <li>Espera: revise o resultado e diga se aprova</li>
+                  <li>Feito: definição aprovada e registrada</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="panel-aprender" class="tab-panel" role="tabpanel" aria-labelledby="tab-aprender">
+              <div>
+                <span class="section-kicker">Aba 4 · Curiosidade por baixo do capô</span>
+                <h3>Aprender</h3>
+                <p>Reúne a árvore de conhecimento do seu próprio projeto: cada tema técnico que aparece na construção vira uma folha para estudar no seu ritmo, sem pressa nem nota.</p>
+                <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real da Árvore de aprendizado do Urdume">
+                  <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                  <span>Captura real em breve · Árvore de aprendizado</span>
+                </div>
+              </div>
+              <div class="sim-screen" aria-label="Exemplo simulado da aba Aprender">
+                <span class="sim-screen-title">central · aba aprender</span>
+                <ul>
+                  <li>⚪ A estudar · tema novo no projeto</li>
+                  <li>🌱 Vi · primeiro contato com o conceito</li>
+                  <li>🌿 Entendi · explicado com exemplo real</li>
+                  <li>🌳 Consigo explicar · revisão confirmada</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="recursos.html">Recursos</a>
+        <a class="footer-link" href="documentacao.html">Documentação</a>
+        <a class="footer-link" href="versoes.html">Versões</a>
+        <a class="footer-link" href="faq.html">FAQ</a>
+        <a class="footer-link" href="sobre.html">Sobre</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>
+      </div>
+      <p class="footer-greeting">Vida longa e próspera</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/recursos.js"></script>
+</body>
+</html>

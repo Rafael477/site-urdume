@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perguntas frequentes — Urdume | urdume.dev</title>
+  <meta name="description" content="Respostas diretas para as dúvidas mais comuns sobre o Urdume: o que é, como começar, qual arquivo baixar e se é gratuito.">
+  <meta property="og:title" content="Perguntas frequentes — Urdume">
+  <meta property="og:description" content="Respostas diretas para as dúvidas mais comuns sobre o Urdume: o que é, como começar, qual arquivo baixar e se é gratuito.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://urdume.dev/faq.html">
+  <meta property="og:image" content="https://urdume.dev/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/source-code-pro/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('urdume-tema');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        /* armazenamento indisponível */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo brand-logo-light" src="assets/logo-header.png" width="32" height="32" alt="Símbolo do Urdume">
+        <img class="brand-logo brand-logo-dark" src="assets/logo-header-dark.png" width="32" height="32" alt="Símbolo do Urdume">
+        <span class="brand-name">URDUME</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="recursos.html">Recursos</a>
+        <a class="nav-link" href="documentacao.html">Documentação</a>
+        <a class="nav-link" href="versoes.html">Versões</a>
+        <a class="nav-link" href="faq.html" aria-current="page">FAQ</a>
+        <a class="nav-link" href="sobre.html">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggle-motion-btn" class="btn btn-control" type="button" aria-pressed="false">
+          <span id="motion-icon" class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+          <span id="motion-label">Pausar animações</span>
+        </button>
+
+        <button id="toggle-theme-btn" class="btn btn-control" type="button" aria-label="Alternar entre fundo claro e escuro">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div id="reading-fill" class="reading-fill"></div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="inner-hero">
+      <div class="container">
+        <div class="inner-hero-frame">
+          <span class="section-kicker">Sem rodeios</span>
+          <h1 class="section-title">Perguntas frequentes</h1>
+          <p class="section-lead">
+            As dúvidas que mais chegam em vídeos, aulas e mensagens — respondidas em linguagem simples. Use clique ou apenas teclado (<code>Tab</code> e <code>Enter</code>) para abrir cada resposta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>O que é o Urdume e para que serve?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>O Urdume é um <strong>scaffold</strong> gratuito — uma estrutura externa que organiza o projeto, sem rodar junto com o sistema final. Ele guia a conversa com o agente de IA para que você defina por que, o que e como construir antes de gerar código.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Como começar e o que instalar primeiro?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Instale <strong>Git</strong>, <strong>Node.js (versão LTS)</strong> e <strong>Python 3</strong>, além de uma ferramenta de IA compatível. Depois baixe e descompacte o pacote, abra a raiz da pasta no agente e siga os <a href="documentacao.html#primeiros-passos">primeiros passos da Documentação</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Qual arquivo ou versão baixar?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Baixe sempre o arquivo <code>urdume-vX_Y_Z.zip</code> do lançamento mais recente (nunca o <em>Source code</em> gerado automaticamente pelo GitHub). Você encontra o link certo em <a href="documentacao.html">Documentação</a> e o histórico completo em <a href="versoes.html">Versões</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>É gratuito? Com quais ferramentas funciona?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sim: o Urdume é gratuito e de código aberto sob a licença Apache 2.0. Funciona com <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Grok Build</strong> e <strong>Antigravity</strong> — citadas apenas pelo nome, sem parceria oficial entre o Urdume e seus fabricantes.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>O planejador abre aqui em urdume.dev?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Não. O planejador fica dentro do pacote do Urdume que você baixa no computador: basta abrir <code>tools/central.html</code> no navegador com dois cliques.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Este site coleta dados pessoais ou usa cookies?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Não. Não há cadastro, comentários, formulário de contato, cookies nem contagem de visitas. Só a escolha entre fundo claro e escuro fica salva localmente no seu próprio aparelho.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="recursos.html">Recursos</a>
+        <a class="footer-link" href="documentacao.html">Documentação</a>
+        <a class="footer-link" href="versoes.html">Versões</a>
+        <a class="footer-link" href="faq.html">FAQ</a>
+        <a class="footer-link" href="sobre.html">Sobre</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>
+      </div>
+      <p class="footer-greeting">Vida longa e próspera</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urdume — O fio que segura a vibe | urdume.dev</title>
   <meta name="description" content="Scaffold gratuito e de código aberto para criar sistemas conversando com agentes de IA, com a especificação antes do código.">
+  <meta property="og:title" content="Urdume — O fio que segura a vibe">
+  <meta property="og:description" content="Scaffold gratuito e de código aberto para criar sistemas conversando com agentes de IA, com a especificação antes do código.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://urdume.dev/">
+  <meta property="og:image" content="https://urdume.dev/assets/logo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
   <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
@@ -14,6 +20,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/versions.css">
+  <link rel="stylesheet" href="css/pages.css">
   <script>
     (function () {
       try {
@@ -39,10 +46,12 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
-        <a class="nav-link" href="#conteudo" aria-current="page">Início</a>
-        <a class="nav-link" href="#recursos">Recursos</a>
+        <a class="nav-link" href="index.html" aria-current="page">Início</a>
+        <a class="nav-link" href="recursos.html">Recursos</a>
         <a class="nav-link" href="documentacao.html">Documentação</a>
         <a class="nav-link" href="versoes.html">Versões</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="sobre.html">Sobre</a>
       </nav>
 
       <div class="header-actions">
@@ -393,6 +402,53 @@
       </div>
     </section>
 
+    <!-- Resumo das perguntas frequentes -->
+    <section id="faq-resumo" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Dúvidas rápidas</span>
+        <h2 class="section-title">Perguntas frequentes</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>O que é o Urdume e para que serve?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>É um <strong>scaffold</strong> gratuito que fica fora do sistema e organiza a conversa com o agente de IA para especificar o projeto antes de programar.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Qual arquivo ou versão baixar?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sempre o pacote <code>urdume-vX_Y_Z.zip</code> do lançamento mais recente (nunca o <em>Source code</em> gerado automaticamente pelo GitHub).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>É gratuito? Com quais ferramentas funciona?</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sim, sob a licença Apache 2.0. Funciona com Claude Code, Codex, Grok Build e Antigravity, citadas apenas pelo nome e sem parceria oficial.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-more">
+          <a class="btn btn-secondary" href="faq.html">
+            <span>Ver todas as perguntas frequentes</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Convite final -->
     <section id="comecar" class="page-section">
       <div class="container">
@@ -401,7 +457,7 @@
             <span class="section-kicker">Próximo passo</span>
             <h2>Pronto para esticar os fios?</h2>
             <p>
-              As páginas completas de Documentação, Versões, Recursos, Perguntas frequentes e Sobre chegam nas próximas entregas. Enquanto isso, acompanhe o projeto e os lançamentos no repositório oficial.
+              Explore os recursos da Central, confira os pré-requisitos na Documentação e acompanhe cada versão lançada no histórico oficial.
             </p>
           </div>
           <div class="hero-planner-wrap">
@@ -418,6 +474,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
+        <a class="footer-link" href="recursos.html">Recursos</a>
+        <a class="footer-link" href="documentacao.html">Documentação</a>
+        <a class="footer-link" href="versoes.html">Versões</a>
+        <a class="footer-link" href="faq.html">FAQ</a>
+        <a class="footer-link" href="sobre.html">Sobre</a>
         <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
         <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>

@@ -20,6 +20,8 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 - **Fontes e ícones locais:** tipografia condensada, serifada, monoespaçada e ícones em arquivos `woff2` servidos pelo próprio site, sem depender de servidores externos.
 - **Documentação e downloads:** destaque do pacote oficial `urdume-v6_1_0.zip` com aviso e cópia de endereço para quem está no celular, pré-requisitos, primeiros passos numerados e estante de ebooks (manual em PDF e livro *guIA* em preparação).
 - **Histórico de versões e publicação segura:** página de versões com linha do tempo vertical, ordenação numérica, busca por palavra, destaque da última versão na página inicial a partir de `data/versions.json` e validação automática de links públicos antes do deploy no GitHub Pages.
+- **Recursos e demonstração da Central:** página dedicada apresentando *Planejar*, *Acompanhar*, *Assistir* e *Aprender* em abas navegáveis por mouse e teclado, mantendo todas as descrições legíveis mesmo sem JavaScript.
+- **FAQ, Sobre, Erro 404 e prévia social:** perguntas frequentes expansíveis por clique ou teclado (com resumo de 3 dúvidas na página inicial), página institucional com autoria, história do nome, curso e licença Apache 2.0, página 404 bem-humorada e metadados Open Graph/`twitter:card` nas 6 páginas públicas.
 
 ## Tecnologias
 
@@ -37,8 +39,12 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
     js/                # tema, movimento, downloads, busca e carregamento de versões
     scripts/           # validador pré-publicação (schema e links públicos)
     tests/             # testes automatizados em Python e Node.js
+    404.html           # página de erro para endereços inexistentes
     documentacao.html  # pré-requisitos, primeiros passos, pacote e estante de ebooks
+    faq.html           # perguntas frequentes
     index.html         # página inicial
+    recursos.html      # recursos e demonstração interativa da Central
+    sobre.html         # autoria, história do nome, curso e licença
     versoes.html       # histórico de versões e busca
 
 ## Como rodar

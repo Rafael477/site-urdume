@@ -1,7 +1,13 @@
 /* Hero com moldura em L e ondas */
 .hero {
   position: relative;
-  padding-block: var(--espaco-xl) var(--espaco-section);
+  padding-block: var(--espaco-md) var(--espaco-xl);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--espaco-xl) var(--espaco-section);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -31,7 +37,7 @@
   gap: var(--espaco-sm);
   min-height: var(--alvo-toque);
   padding: var(--espaco-xs) var(--espaco-md);
-  margin-bottom: var(--espaco-lg);
+  margin-bottom: var(--espaco-md);
   border: 1px solid var(--cor-primaria);
   border-radius: var(--raio-xs);
   background-color: var(--cor-superficie);
@@ -70,26 +76,40 @@
 
 .hero-wordmark-row {
   display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--espaco-md);
-  margin-bottom: var(--espaco-lg);
+  margin-bottom: var(--espaco-md);
 }
 
 @media (min-width: 768px) {
   .hero-wordmark-row {
-    flex-direction: row;
-    align-items: center;
     justify-content: flex-start;
     gap: var(--espaco-xl);
+    margin-bottom: var(--espaco-lg);
   }
 }
 
 .wordmark-wrap {
-  flex: 0 1 540px;
+  flex: 1 1 auto;
   min-width: 0;
+  max-width: 210px;
   margin-bottom: 0;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .wordmark-wrap {
+    max-width: 440px;
+  }
+}
+
+@media (min-width: 768px) {
+  .wordmark-wrap {
+    flex: 0 1 540px;
+    max-width: none;
+  }
 }
 
 .hero-logo-3d-stage {
@@ -100,8 +120,8 @@
   --glow-opacity: 0.55;
   position: relative;
   flex: 0 0 auto;
-  width: 128px;
-  height: 128px;
+  width: 108px;
+  height: 108px;
   perspective: 900px;
   display: grid;
   place-items: center;

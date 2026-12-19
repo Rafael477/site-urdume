@@ -208,9 +208,47 @@ a:hover {
 
 .header-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--espaco-xs);
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    gap: var(--espaco-xs) var(--espaco-sm);
+    padding-block: var(--espaco-xs);
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+    min-height: var(--alvo-toque);
+    padding-inline: var(--espaco-sm);
+    white-space: nowrap;
+  }
+
+  .header-actions .btn-control {
+    min-height: var(--alvo-toque);
+    padding-inline: var(--espaco-sm);
+  }
+
+  #motion-label,
+  #theme-label {
+    display: none;
+  }
 }
 
 /* Fio de progresso da leitura */

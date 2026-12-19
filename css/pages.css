@@ -181,6 +181,12 @@
   background-color: var(--cor-superficie-media);
 }
 
+.faq-question:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: -3px;
+  background-color: var(--cor-superficie-media);
+}
+
 .faq-answer {
   padding: 0 var(--espaco-lg) var(--espaco-lg);
   border-top: 1px solid var(--cor-borda);

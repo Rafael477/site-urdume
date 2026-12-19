@@ -86,6 +86,11 @@ class InnerPagesTests(unittest.TestCase):
         self.assertIn('id="faq-resumo"', index)
         self.assertIn('href="faq.html"', index)
 
+    def test_faq_possui_foco_visivel_nao_cortado(self):
+        pages_css = (APP_ROOT / 'css' / 'pages.css').read_text(encoding='utf-8')
+        self.assertIn('.faq-question:focus-visible', pages_css)
+        self.assertIn('outline-offset: -3px;', pages_css)
+
     def test_paginas_internas_nao_usam_framework_para_o_urdume(self):
         bad_patterns = [
             r'urdume.{0,30}framework',

@@ -4,6 +4,8 @@
 
 Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários atuais, sem exigir familiaridade com o GitHub. O site explica o projeto em linguagem simples, orienta os primeiros passos, mantém o histórico de versões atualizado e reúne os downloads gratuitos do pacote e dos ebooks.
 
+**Acesso:** [https://vibecodersensato.github.io/site-urdume/](https://vibecodersensato.github.io/site-urdume/)
+
 ## Para quem é
 
 - **Curioso ou aluno iniciante:** entende em segundos o que é o Urdume, confere o que precisa instalar antes e segue os primeiros passos para começar no computador.

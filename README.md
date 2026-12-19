@@ -8,6 +8,30 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 - **Usuário atual do Urdume:** acompanha as novidades de cada versão, consulta dúvidas frequentes ou documentação resumida e baixa o pacote e o manual certos.
 - **Mantenedor:** publica novas versões com atualização rápida e conferência prévia de que todos os endereços de download abrem sem login.
 
+## Tecnologias
+
+- HTML5, CSS3 e JavaScript (ES2022) puros
+- GitHub Pages (hospedagem estática com HTTPS)
+- Python 3 (`unittest` e script de validação pré-publicação)
+- Node.js LTS (`node --test`)
+- SVG, imagens WebP/AVIF e fontes livres em `woff2` auto-hospedadas
+
+## Como rodar
+
+### Pré-requisitos
+
+- Git, Python 3 e Node.js (versão LTS)
+
+### Comandos
+
+| Ação | Comando |
+|---|---|
+| Instalar dependências | Não se aplica |
+| Rodar em desenvolvimento | `python3 -m http.server 8000` |
+| Build | Não se aplica |
+| Testes | `python3 -m unittest discover -s tests && node --test tests/*.test.mjs` |
+| Lint | `npx prettier --check .` |
+
 ## Este projeto foi criado com Urdume
 
 <a href="https://github.com/gustavoguanabara/urdume"><picture><source media="(prefers-color-scheme: dark)" srcset="urdume/imgs/urdume-flat-light.png"><img src="urdume/imgs/urdume-flat-dark.png" width="80" align="left" alt="Símbolo do Urdume"></picture></a>

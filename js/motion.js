@@ -243,7 +243,10 @@ export function initMotion() {
           setActiveStage(Number(visible[0].target.getAttribute('data-stage')));
         }
       },
-      { threshold: [0.4, 0.7] }
+      {
+        rootMargin: '-35% 0px -35% 0px',
+        threshold: [0.1, 0.5],
+      }
     );
     stageButtons.forEach((btn) => observer.observe(btn));
   }

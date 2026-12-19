@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/versions.css">
   <script>
     (function () {
       try {
@@ -39,9 +40,9 @@
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a class="nav-link" href="#conteudo" aria-current="page">Início</a>
-        <a class="nav-link" href="#metodo">Método</a>
         <a class="nav-link" href="#recursos">Recursos</a>
         <a class="nav-link" href="documentacao.html">Documentação</a>
+        <a class="nav-link" href="versoes.html">Versões</a>
       </nav>
 
       <div class="header-actions">
@@ -66,9 +67,9 @@
     <section class="hero">
       <div class="container">
         <div class="hero-frame">
-          <a class="version-badge" href="#comecar">
+          <a class="version-badge" href="versoes.html">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>v6.1 · ver versões</span>
+            <span id="hero-version-text">v6.1.0 · ver versões</span>
           </a>
 
           <div class="wordmark-wrap">
@@ -350,6 +351,48 @@
       </div>
     </section>
 
+    <!-- Novidades da última versão -->
+    <section id="novidades" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Sempre em dia</span>
+        <h2 class="section-title">Novidades da última versão</h2>
+
+        <div id="latest-release-card" class="latest-release-card" hidden>
+          <div class="latest-release-head">
+            <span id="latest-release-version" class="pill-badge">v6.1.0</span>
+            <span id="latest-release-date" class="version-date">18/12/2026</span>
+          </div>
+          <ul id="latest-release-list" class="latest-release-list"></ul>
+          <div>
+            <a class="btn btn-secondary" href="versoes.html">
+              <span>Ver histórico completo</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="latest-release-fallback" class="versions-alert" role="alert" hidden>
+          <div class="versions-alert-head">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            <span>Não foi possível carregar as novidades da última versão agora.</span>
+          </div>
+          <p>
+            Confira diretamente em
+            <a data-releases-fallback href="https://github.com/gustavoguanabara/urdume/releases" target="_blank" rel="noopener noreferrer">
+              Lançamentos no GitHub
+            </a>.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="term-note">
+            Consulte todas as novidades e downloads na página de
+            <a href="https://github.com/gustavoguanabara/urdume/releases" target="_blank" rel="noopener noreferrer">lançamentos no GitHub</a>.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
     <!-- Convite final -->
     <section id="comecar" class="page-section">
       <div class="container">
@@ -384,5 +427,6 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/versions-ui.js"></script>
 </body>
 </html>

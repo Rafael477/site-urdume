@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico de versões — Urdume | urdume.dev</title>
+  <meta name="description" content="Acompanhe todas as versões lançadas do Urdume, busque por palavra e baixe o pacote e o manual de cada lançamento.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/source-code-pro/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/versions.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('urdume-tema');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        /* armazenamento indisponível: segue preferência do aparelho */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo brand-logo-light" src="assets/logo-header.png" width="32" height="32" alt="Símbolo do Urdume">
+        <img class="brand-logo brand-logo-dark" src="assets/logo-header-dark.png" width="32" height="32" alt="Símbolo do Urdume">
+        <span class="brand-name">URDUME</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="index.html#recursos">Recursos</a>
+        <a class="nav-link" href="documentacao.html">Documentação</a>
+        <a class="nav-link" href="versoes.html" aria-current="page">Versões</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggle-motion-btn" class="btn btn-control" type="button" aria-pressed="false">
+          <span id="motion-icon" class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+          <span id="motion-label">Pausar animações</span>
+        </button>
+
+        <button id="toggle-theme-btn" class="btn btn-control" type="button" aria-label="Alternar entre fundo claro e escuro">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div id="reading-fill" class="reading-fill"></div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="versions-hero">
+      <div class="container">
+        <div class="versions-hero-frame">
+          <span class="section-kicker">Arquivo de versões</span>
+          <h1 class="section-title">Histórico de versões</h1>
+          <p class="section-lead">
+            Cada versão lançada traz as mudanças separadas em <strong>Adicionado</strong>, <strong>Alterado</strong> e <strong>Corrigido</strong>, geradas a partir do <strong>changelog</strong> (o registro oficial de mudanças do projeto).
+          </p>
+
+          <div class="search-bar">
+            <label class="search-label" for="versions-search">Procurar por palavra no histórico</label>
+            <div class="search-row">
+              <div class="search-field-wrap">
+                <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                <input
+                  id="versions-search"
+                  class="search-input"
+                  type="search"
+                  placeholder="Ex.: manual, revisão, 6.1.0..."
+                  autocomplete="off"
+                >
+              </div>
+              <p id="versions-count" class="search-meta" aria-live="polite">Carregando versões...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-label="Linha do tempo de versões">
+      <div class="container">
+        <div id="versions-error" class="versions-alert" role="alert" hidden>
+          <div class="versions-alert-head">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            <span>Não foi possível carregar o arquivo de versões agora.</span>
+          </div>
+          <p>
+            Você pode consultar e baixar todas as versões diretamente na página oficial de lançamentos:
+            <a data-releases-fallback href="https://github.com/gustavoguanabara/urdume/releases" target="_blank" rel="noopener noreferrer">
+              Ver lançamentos no GitHub
+            </a>.
+          </p>
+        </div>
+
+        <noscript>
+          <div class="versions-alert" role="alert">
+            <div class="versions-alert-head">
+              <span class="material-symbols-outlined" aria-hidden="true">error</span>
+              <span>O JavaScript está desativado neste navegador.</span>
+            </div>
+            <p>
+              Para consultar todas as versões e baixar pacotes ou manuais, acesse:
+              <a href="https://github.com/gustavoguanabara/urdume/releases" target="_blank" rel="noopener noreferrer">
+                Lançamentos do Urdume no GitHub
+              </a>.
+            </p>
+          </div>
+        </noscript>
+
+        <div id="versions-empty" class="empty-state" hidden>
+          <p>Nenhuma versão encontrada para essa palavra.</p>
+          <button id="versions-reset-btn" class="btn btn-secondary" type="button">
+            <span>Ver todas as versões</span>
+          </button>
+        </div>
+
+        <div id="versions-timeline" class="timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>
+      </div>
+      <p class="footer-greeting">Vida longa e próspera</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/versions-ui.js"></script>
+</body>
+</html>

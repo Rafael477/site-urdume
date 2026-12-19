@@ -140,6 +140,7 @@ export function initMotion() {
     weftBands.forEach((band) => {
       const bandNum = Number(band.getAttribute('data-band'));
       band.classList.toggle('is-woven', globalPaused || media.matches || bandNum <= safeStage);
+      band.classList.toggle('is-current', bandNum === safeStage);
     });
     if (stageBadge) {
       stageBadge.textContent = `Etapa ${safeStage} de ${LOOM_STAGES}`;
@@ -230,6 +231,15 @@ export function initMotion() {
     btn.addEventListener('click', () => {
       setActiveStage(Number(btn.getAttribute('data-stage')));
     });
+  });
+
+  weftBands.forEach((band) => {
+    const activateFromBand = () => {
+      setActiveStage(Number(band.getAttribute('data-band')));
+    };
+    band.addEventListener('pointerenter', activateFromBand);
+    band.addEventListener('click', activateFromBand);
+    band.addEventListener('touchstart', activateFromBand, { passive: true });
   });
 
   if (typeof window.IntersectionObserver === 'function') {

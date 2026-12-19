@@ -631,11 +631,51 @@ body.reduced-motion .hero-logo-glow {
 }
 
 .weft-band {
-  opacity: 0.2;
-  transition: opacity var(--tempo-trama) var(--curva-trama);
+  opacity: 0.22;
+  cursor: pointer;
+  transition: opacity var(--tempo-trama) var(--curva-trama),
+    filter var(--tempo-trama) var(--curva-trama);
+}
+
+.weft-band path:not(.weft-hit) {
+  transition: stroke-width 0.22s ease, stroke 0.22s ease;
 }
 
 .weft-band.is-woven {
+  opacity: 0.72;
+}
+
+.weft-band.is-current {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(35, 132, 103, 0.7));
+}
+
+.weft-band.is-current path:not(.weft-hit) {
+  stroke: #1B6A53;
+  stroke-width: 11px;
+}
+
+:root[data-theme='dark'] .weft-band.is-current {
+  filter: drop-shadow(0 0 12px rgba(106, 191, 168, 0.92));
+}
+
+:root[data-theme='dark'] .weft-band.is-current path:not(.weft-hit) {
+  stroke: #7ED4BC;
+  stroke-width: 11px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .weft-band.is-current {
+    filter: drop-shadow(0 0 12px rgba(106, 191, 168, 0.92));
+  }
+
+  :root:not([data-theme='light']) .weft-band.is-current path:not(.weft-hit) {
+    stroke: #7ED4BC;
+    stroke-width: 11px;
+  }
+}
+
+.weft-band:hover {
   opacity: 1;
 }
 

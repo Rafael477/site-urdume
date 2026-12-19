@@ -45,11 +45,10 @@ class HomeHtmlTests(unittest.TestCase):
             positions.append(pos)
         self.assertEqual(positions, sorted(positions), 'As 6 etapas estao fora de ordem')
 
-    def test_botao_do_planejador_aponta_para_url_externa_segura_com_indicacao(self):
-        self.assertIn('href="https://github.com/gustavoguanabara/urdume"', self.html)
-        self.assertIn('target="_blank" rel="noopener noreferrer"', self.html)
-        self.assertIn('Conhecer o planejador', self.html)
-        self.assertIn('Abre fora de urdume.dev (GitHub)', self.html)
+    def test_nao_exibe_link_de_planejador_online(self):
+        hero_section = self.html.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('Conhecer o planejador', self.html)
+        self.assertNotIn('Abre fora de urdume.dev (GitHub)', hero_section)
 
     def test_nao_hospeda_planejador_interno_em_app(self):
         self.assertFalse((APP_ROOT / 'planejador.html').exists())

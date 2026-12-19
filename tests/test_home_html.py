@@ -15,7 +15,7 @@ class HomeHtmlTests(unittest.TestCase):
     def test_exibe_frase_principal_explicacao_e_botao_para_comecar(self):
         self.assertIn('O fio que segura a vibe.', self.html)
         self.assertIn('Começar agora', self.html)
-        self.assertIn('v6.1 · ver versões', self.html)
+        self.assertIn('v6.1.0 · ver versões', self.html)
         self.assertIn('Vida longa e próspera', self.html)
 
     def test_nao_usa_framework_para_se_referir_ao_urdume(self):

@@ -1,6 +1,12 @@
-# TODO(projeto): nome do projeto
+# Site oficial do Urdume (urdume.dev)
 
-TODO(projeto): descrição pública
+Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários atuais, sem exigir familiaridade com o GitHub. O site explica o projeto em linguagem simples, orienta os primeiros passos, mantém o histórico de versões atualizado e reúne os downloads gratuitos do pacote e dos ebooks.
+
+## Para quem é
+
+- **Curioso ou aluno iniciante:** entende em segundos o que é o Urdume, confere o que precisa instalar antes e segue os primeiros passos para começar no computador.
+- **Usuário atual do Urdume:** acompanha as novidades de cada versão, consulta dúvidas frequentes ou documentação resumida e baixa o pacote e o manual certos.
+- **Mantenedor:** publica novas versões com atualização rápida e conferência prévia de que todos os endereços de download abrem sem login.
 
 ## Este projeto foi criado com Urdume
 

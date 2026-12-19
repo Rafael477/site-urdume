@@ -86,13 +86,14 @@
   --cor-erro-container: #ffdad6;
   --cor-sobre-erro-container: #410002;
 
-  /* Superfície fixa escura para o painel de terminal */
-  --cor-terminal-fundo: #201f1b;
-  --cor-terminal-barra: #292823;
-  --cor-terminal-texto: #eeece5;
-  --cor-terminal-texto-suave: #c9c6c0;
-  --cor-terminal-destaque: #6abfa8;
-  --cor-terminal-borda: #484742;
+  /* Painel de terminal (acompanha o tema claro/escuro) */
+  --cor-terminal-fundo: #e6e2dc;
+  --cor-terminal-barra: #f4f0ea;
+  --cor-terminal-texto: #34332f;
+  --cor-terminal-texto-suave: #484742;
+  --cor-terminal-destaque: #1b6a53;
+  --cor-terminal-borda: #c9c6c0;
+  --cor-terminal-hover: #d8efe6;
 
   color-scheme: light;
 }
@@ -113,6 +114,13 @@
     --cor-borda: #484742;
     --cor-erro-container: #93000a;
     --cor-sobre-erro-container: #ffdad6;
+    --cor-terminal-fundo: #31302c;
+    --cor-terminal-barra: #292823;
+    --cor-terminal-texto: #eeece5;
+    --cor-terminal-texto-suave: #c9c6c0;
+    --cor-terminal-destaque: #6abfa8;
+    --cor-terminal-borda: #484742;
+    --cor-terminal-hover: #3d3c37;
     color-scheme: dark;
   }
 }
@@ -132,5 +140,12 @@
   --cor-borda: #484742;
   --cor-erro-container: #93000a;
   --cor-sobre-erro-container: #ffdad6;
+  --cor-terminal-fundo: #31302c;
+  --cor-terminal-barra: #292823;
+  --cor-terminal-texto: #eeece5;
+  --cor-terminal-texto-suave: #c9c6c0;
+  --cor-terminal-destaque: #6abfa8;
+  --cor-terminal-borda: #484742;
+  --cor-terminal-hover: #3d3c37;
   color-scheme: dark;
 }

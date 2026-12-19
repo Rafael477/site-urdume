@@ -75,6 +75,11 @@ class HomeHtmlTests(unittest.TestCase):
             self.assertTrue((FONTS_DIR / folder / license_name).is_file())
             self.assertTrue((FONTS_DIR / folder / 'fontes.css').is_file())
 
+    def test_terminal_acompanha_tema_claro_e_escuro(self):
+        tokens = (APP_ROOT / 'css' / 'tokens.css').read_text(encoding='utf-8')
+        self.assertIn('--cor-terminal-fundo: #e6e2dc;', tokens)
+        self.assertIn('--cor-terminal-fundo: #31302c;', tokens)
+
     def test_peso_inicial_da_pagina_fica_abaixo_de_1_5_mb(self):
         files = [
             INDEX_HTML,

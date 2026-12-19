@@ -320,7 +320,7 @@
 }
 
 .terminal-btn:hover {
-  background-color: #31302c;
+  background-color: var(--cor-terminal-hover);
 }
 
 .terminal-btn-outline {

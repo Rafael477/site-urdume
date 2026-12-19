@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urdume — O fio que segura a vibe | urdume.dev</title>
+  <meta name="description" content="Scaffold gratuito e de código aberto para criar sistemas conversando com agentes de IA, com a especificação antes do código.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/barlow-condensed/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/lora/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/source-code-pro/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('urdume-tema');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        /* armazenamento indisponível: segue preferência do aparelho */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#conteudo">
+        <img class="brand-logo brand-logo-light" src="assets/logo-header.png" width="32" height="32" alt="Símbolo do Urdume">
+        <img class="brand-logo brand-logo-dark" src="assets/logo-header-dark.png" width="32" height="32" alt="Símbolo do Urdume">
+        <span class="brand-name">URDUME</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#conteudo" aria-current="page">Início</a>
+        <a class="nav-link" href="#metodo">Método</a>
+        <a class="nav-link" href="#recursos">Recursos</a>
+        <a class="nav-link" href="#comecar">Começar</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggle-motion-btn" class="btn btn-control" type="button" aria-pressed="false">
+          <span id="motion-icon" class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+          <span id="motion-label">Pausar animações</span>
+        </button>
+
+        <button id="toggle-theme-btn" class="btn btn-control" type="button" aria-label="Alternar entre fundo claro e escuro">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div id="reading-fill" class="reading-fill"></div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Abertura -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-frame">
+          <a class="version-badge" href="#comecar">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>v6.1 · ver versões</span>
+          </a>
+
+          <div class="wordmark-wrap">
+            <!-- Título de exibição desktop (1 linha) -->
+            <svg class="wordmark-svg wordmark-desktop" viewBox="0 0 900 150" role="img" aria-label="URDUME em letras grandes verdes atravessadas por ondas">
+              <defs>
+                <clipPath id="clip-urdume-desktop">
+                  <text x="0" y="128" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="152" letter-spacing="4">URDUME</text>
+                </clipPath>
+              </defs>
+              <text x="0" y="128" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="152" letter-spacing="4" fill="#1B6A53">URDUME</text>
+              <g clip-path="url(#clip-urdume-desktop)">
+                <rect x="0" y="0" width="900" height="150" fill="#238467"></rect>
+                <path class="wave-drift" d="M-40 82 Q 80 52, 200 82 T 440 82 T 680 82 T 960 82 L 960 160 L -40 160 Z" fill="#2F6F5E" opacity="0.9"></path>
+                <path class="wave-drift-slow" d="M-40 110 Q 100 84, 240 110 T 520 110 T 800 110 T 1040 110 L 1040 160 L -40 160 Z" fill="#6ABFA8" opacity="0.72"></path>
+              </g>
+            </svg>
+
+            <!-- Título de exibição celular (2 linhas legíveis) -->
+            <svg class="wordmark-svg wordmark-mobile" viewBox="0 0 360 220" role="img" aria-label="URDUME em duas linhas grandes verdes atravessadas por ondas">
+              <defs>
+                <clipPath id="clip-urdume-mobile">
+                  <text x="0" y="96" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="112" letter-spacing="2">URDU</text>
+                  <text x="0" y="198" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="112" letter-spacing="2">ME</text>
+                </clipPath>
+              </defs>
+              <text x="0" y="96" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="112" letter-spacing="2" fill="#1B6A53">URDU</text>
+              <text x="0" y="198" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="112" letter-spacing="2" fill="#1B6A53">ME</text>
+              <g clip-path="url(#clip-urdume-mobile)">
+                <rect x="0" y="0" width="360" height="220" fill="#238467"></rect>
+                <path class="wave-drift" d="M-30 70 Q 45 48, 120 70 T 270 70 T 420 70 L 420 220 L -30 220 Z" fill="#2F6F5E" opacity="0.9"></path>
+                <path class="wave-drift-slow" d="M-30 162 Q 60 140, 150 162 T 330 162 T 460 162 L 460 220 L -30 220 Z" fill="#6ABFA8" opacity="0.72"></path>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title">O fio que segura a vibe.</h1>
+              <p class="hero-lead">
+                Um <strong>scaffold</strong> gratuito que organiza a conversa com o agente de IA para que você especifique o projeto antes de gerar código.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#comecar">
+                  <span>Começar agora</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <p class="term-note">
+                <strong>Em palavras simples:</strong> um <strong>scaffold</strong> é uma estrutura que fica fora do sistema e organiza o projeto antes de construir (diferente de um framework de programação, que roda junto com o app); <strong>agente</strong> é a ferramenta de IA que conversa, documenta e programa com você.
+              </p>
+            </div>
+
+            <aside class="hero-summary-card" aria-label="Resumo do método em três documentos">
+              <span class="section-kicker">Especificação antes do código</span>
+              <ul class="summary-list">
+                <li>
+                  <span>01 · por-que</span>
+                  <span class="summary-role">Propósito</span>
+                </li>
+                <li>
+                  <span>02 · o-que</span>
+                  <span class="summary-role">Escopo</span>
+                </li>
+                <li>
+                  <span>03 · como</span>
+                  <span class="summary-role">Estrutura</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversa demonstrativa -->
+    <section id="conversa" class="page-section">
+      <div class="container">
+        <div class="terminal-grid">
+          <div>
+            <span class="section-kicker">Demonstração em até 20 segundos</span>
+            <h2 class="section-title">Da conversa à construção, sem tropeços</h2>
+            <p class="section-lead">
+              Em vez de pedir código direto e torcer para dar certo, o Urdume conduz o agente do pedido até a <strong>especificação</strong> (os documentos que combinam o que será feito) e só depois até o código.
+            </p>
+            <p class="term-note">
+              Todo o texto da conversa já está visível aqui, mesmo se você preferir ler sem animações.
+            </p>
+          </div>
+
+          <div class="terminal-panel" aria-labelledby="terminal-heading">
+            <div class="terminal-bar">
+              <span id="terminal-heading" class="terminal-title">terminal · exemplo de conversa</span>
+              <div class="terminal-controls">
+                <button id="term-pause-btn" class="terminal-btn" type="button" aria-pressed="false">
+                  <span id="term-pause-icon" class="material-symbols-outlined" aria-hidden="true">pause</span>
+                  <span id="term-pause-label">Pausar</span>
+                </button>
+                <button id="term-replay-btn" class="terminal-btn" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+                  <span>Repetir</span>
+                </button>
+                <button id="term-full-btn" class="terminal-btn terminal-btn-outline" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                  <span>Ler texto completo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="terminal-body">
+              <div class="terminal-step" data-term-step="1">
+                <span class="terminal-step-label">1 · O pedido</span>
+                <p><strong>&gt;</strong> Quero organizar os empréstimos de livros da biblioteca do bairro, sem complicação.</p>
+              </div>
+              <div class="terminal-step" data-term-step="2">
+                <span class="terminal-step-label">2 · A especificação (urdume)</span>
+                <p><strong>Agente:</strong> Registrei por que o sistema existe, o que ele faz e como será construído. Confira os critérios e aprove antes de eu programar.</p>
+              </div>
+              <div class="terminal-step" data-term-step="3">
+                <span class="terminal-step-label">3 · O código (trama)</span>
+                <p><strong>Agente:</strong> Trama concluída sobre a especificação aprovada, com testes passando e leitura clara no celular.<span class="terminal-cursor" aria-hidden="true"></span></p>
+              </div>
+            </div>
+
+            <p id="terminal-status" class="terminal-status" aria-live="polite">
+              Texto completo exibido. Use Pausar ou Repetir quando quiser acompanhar passo a passo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tear com cinco fios e as seis etapas do método -->
+    <section id="metodo" class="page-section">
+      <div class="container">
+        <div class="loom-header">
+          <span class="section-kicker">Seis etapas em ordem</span>
+          <h2 class="section-title">Como o tecido ganha forma</h2>
+          <p class="section-lead">
+            No tear, o <strong>urdume</strong> são os fios esticados antes de tecer, e a <strong>trama</strong> é o fio verde que constrói o tecido. No seu projeto, cada etapa firma o próximo passo antes do código.
+          </p>
+        </div>
+
+        <div class="loom-grid">
+          <div class="loom-panel">
+            <div class="loom-panel-head">
+              <span>TEAR DO URDUME (5 FIOS)</span>
+              <span id="loom-stage-badge">Etapa 6 de 6</span>
+            </div>
+
+            <svg class="loom-svg" viewBox="0 0 320 390" role="img" aria-label="Tear com cinco fios verticais e trama verde avançando pelas seis etapas do método">
+              <!-- Cinco fios verticais -->
+              <line class="loom-thread" x1="48" y1="12" x2="48" y2="378"></line>
+              <line class="loom-thread" x1="104" y1="12" x2="104" y2="378"></line>
+              <line class="loom-thread" x1="160" y1="12" x2="160" y2="378"></line>
+              <line class="loom-thread" x1="216" y1="12" x2="216" y2="378"></line>
+              <line class="loom-thread" x1="272" y1="12" x2="272" y2="378"></line>
+
+              <!-- Seis faixas de trama verde -->
+              <g class="weft-band is-woven" data-band="1">
+                <path d="M24 42 C 66 26, 86 58, 104 42 C 122 26, 142 58, 160 42 C 178 26, 198 58, 216 42 C 234 26, 254 58, 296 42" stroke="#238467" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g class="weft-band is-woven" data-band="2">
+                <path d="M24 102 C 66 86, 86 118, 104 102 C 122 86, 142 118, 160 102 C 178 86, 198 118, 216 102 C 234 86, 254 118, 296 102" stroke="#2F6F5E" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g class="weft-band is-woven" data-band="3">
+                <path d="M24 162 C 66 146, 86 178, 104 162 C 122 146, 142 178, 160 162 C 178 146, 198 178, 216 162 C 234 146, 254 178, 296 162" stroke="#238467" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g class="weft-band is-woven" data-band="4">
+                <path d="M24 222 C 66 206, 86 238, 104 222 C 122 206, 142 238, 160 222 C 178 206, 198 238, 216 222 C 234 206, 254 238, 296 222" stroke="#6ABFA8" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g class="weft-band is-woven" data-band="5">
+                <path d="M24 282 C 66 266, 86 298, 104 282 C 122 266, 142 298, 160 282 C 178 266, 198 298, 216 282 C 234 266, 254 298, 296 282" stroke="#2F6F5E" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g class="weft-band is-woven" data-band="6">
+                <path d="M24 342 C 66 326, 86 358, 104 342 C 122 326, 142 358, 160 342 C 178 326, 198 358, 216 342 C 234 326, 254 358, 296 342" stroke="#238467" stroke-width="7" stroke-linecap="round" fill="none"></path>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-list" role="list">
+            <button class="stage-card" type="button" data-stage="1" aria-pressed="false">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 1 · Por quê</span>
+                <span class="stage-title">Por quê</span>
+                <span class="stage-desc">Explica o problema real, quem sofre com ele, os objetivos e o que fica fora do projeto.</span>
+              </span>
+            </button>
+
+            <button class="stage-card" type="button" data-stage="2" aria-pressed="false">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">checklist</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 2 · O quê</span>
+                <span class="stage-title">O quê</span>
+                <span class="stage-desc">Descreve quem usa, os caminhos principais e cada comportamento esperado antes de escolher tecnologia.</span>
+              </span>
+            </button>
+
+            <button class="stage-card" type="button" data-stage="3" aria-pressed="false">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">description</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 3 · Regras</span>
+                <span class="stage-title">Regras</span>
+                <span class="stage-desc">Define os princípios inegociáveis do projeto (como qualidade, simplicidade e acessibilidade) que nada pode violar.</span>
+              </span>
+            </button>
+
+            <button class="stage-card" type="button" data-stage="4" aria-pressed="false">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">architecture</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 4 · Como</span>
+                <span class="stage-title">Como</span>
+                <span class="stage-desc">Escolhe a arquitetura, as ferramentas e o jeito mais simples de construir, publicar e testar o sistema.</span>
+              </span>
+            </button>
+
+            <button class="stage-card" type="button" data-stage="5" aria-pressed="false">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 5 · Visual</span>
+                <span class="stage-title">Visual</span>
+                <span class="stage-desc">Organiza cores, letras, contraste, telas e marca antes de montar a interface — ou registra quando o agente decide.</span>
+              </span>
+            </button>
+
+            <button class="stage-card is-active" type="button" data-stage="6" aria-pressed="true">
+              <span class="stage-icon-box"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span></span>
+              <span class="stage-body">
+                <span class="section-kicker">Etapa 6 · Construção</span>
+                <span class="stage-title">Construção</span>
+                <span class="stage-desc">Constrói uma funcionalidade por vez, com testes, revisão e registro no <strong>repositório</strong> (a pasta onde o histórico de versões do projeto fica guardado).</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prévia dos espaços reservados para capturas reais -->
+    <section id="recursos" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Apoios que acompanham o pacote</span>
+        <h2 class="section-title">Central de Ferramentas e aprendizado</h2>
+        <p class="section-lead">
+          As capturas reais das três telas abaixo serão adicionadas assim que os arquivos finais forem exportados. Por enquanto, os espaços reservados descrevem o papel de cada uma.
+        </p>
+
+        <div class="preview-grid">
+          <article class="preview-card">
+            <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real do Planejador do Urdume">
+              <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+              <span>Captura real em breve · Planejador</span>
+            </div>
+            <h3>Planejador</h3>
+            <p>Perguntas guiadas para preparar cada etapa da definição sem encarar página em branco.</p>
+          </article>
+
+          <article class="preview-card">
+            <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real da Central de Ferramentas do Urdume">
+              <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+              <span>Captura real em breve · Central</span>
+            </div>
+            <h3>Central de Ferramentas</h3>
+            <p>Reúne Planejar, Acompanhar, Assistir e Aprender num só lugar, aberto no seu navegador.</p>
+          </article>
+
+          <article class="preview-card">
+            <div class="image-placeholder" role="img" aria-label="Espaço reservado para captura real da Árvore de aprendizado do Urdume">
+              <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+              <span>Captura real em breve · Árvore de aprendizado</span>
+            </div>
+            <h3>Árvore de aprendizado</h3>
+            <p>Mostra os conceitos técnicos que o próprio projeto ensina enquanto você constrói.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Convite final -->
+    <section id="comecar" class="page-section">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <span class="section-kicker">Próximo passo</span>
+            <h2>Pronto para esticar os fios?</h2>
+            <p>
+              As páginas completas de Documentação, Versões, Recursos, Perguntas frequentes e Sobre chegam nas próximas entregas. Enquanto isso, acompanhe o projeto e os lançamentos no repositório oficial.
+            </p>
+          </div>
+          <div class="hero-planner-wrap">
+            <a class="btn btn-primary" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
+              <span>Ver lançamentos no GitHub</span>
+            </a>
+            <span class="external-note">Abre fora de urdume.dev (GitHub)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença Apache 2.0</a>
+        <a class="footer-link" href="https://github.com/gustavoguanabara/urdume" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.cursoemvideo.com" target="_blank" rel="noopener noreferrer">Curso em Vídeo</a>
+      </div>
+      <p class="footer-greeting">Vida longa e próspera</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Logo do Urdume" width="160"></p>
+
 # Site oficial do Urdume (urdume.dev)
 
 Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários atuais, sem exigir familiaridade com o GitHub. O site explica o projeto em linguagem simples, orienta os primeiros passos, mantém o histórico de versões atualizado e reúne os downloads gratuitos do pacote e dos ebooks.
@@ -8,6 +10,15 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 - **Usuário atual do Urdume:** acompanha as novidades de cada versão, consulta dúvidas frequentes ou documentação resumida e baixa o pacote e o manual certos.
 - **Mantenedor:** publica novas versões com atualização rápida e conferência prévia de que todos os endereços de download abrem sem login.
 
+## Funcionalidades
+
+- **Página inicial acessível:** apresenta o Urdume em linguagem simples, com termos técnicos explicados na primeira ocorrência, abertura com ondas animadas e moldura editorial.
+- **Conversa demonstrativa:** mostra um pedido virando especificação e depois código em até 20 segundos, com controles de pausar, continuar, repetir e ler o texto completo.
+- **Seis etapas no tear:** percorre *Por quê*, *O quê*, *Regras*, *Como*, *Visual* e *Construção* em um tear interativo de cinco fios verticais.
+- **Tema claro e escuro:** segue a preferência do aparelho na primeira visita e salva a escolha apenas no navegador, incluindo o painel de conversa demonstrativa.
+- **Controle de movimento:** botão global no cabeçalho para pausar ou retomar todas as animações e respeito imediato à preferência de menos movimento do aparelho.
+- **Fontes e ícones locais:** tipografia condensada, serifada, monoespaçada e ícones em arquivos `woff2` servidos pelo próprio site, sem depender de servidores externos.
+
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript (ES2022) puros
@@ -15,6 +26,14 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 - Python 3 (`unittest` e script de validação pré-publicação)
 - Node.js LTS (`node --test`)
 - SVG, imagens WebP/AVIF e fontes livres em `woff2` auto-hospedadas
+
+## Estrutura do projeto
+
+    assets/      # logo, ícone do navegador e fontes/ícones locais em woff2
+    css/         # tokens visuais e folhas de estilo responsivas
+    js/          # alternância de tema, controle de movimento e interações
+    tests/       # testes automatizados em Python e Node.js
+    index.html   # página inicial
 
 ## Como rodar
 

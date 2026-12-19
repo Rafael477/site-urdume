@@ -1,0 +1,151 @@
+:root {
+  /* Tipografia */
+  --fonte-display: 'Barlow Condensed', sans-serif;
+  --fonte-corpo: 'Lora', Georgia, serif;
+  --fonte-codigo: 'Source Code Pro', monospace;
+
+  /* Escala tipográfica */
+  --texto-display-xl: 5.5rem;
+  --linha-display-xl: 5.25rem;
+  --texto-display-xl-mobile: 2rem;
+  --linha-display-xl-mobile: 2.125rem;
+  --texto-display-lg: 3.5rem;
+  --linha-display-lg: 3.625rem;
+  --texto-display-lg-mobile: 1.875rem;
+  --linha-display-lg-mobile: 2.125rem;
+  --texto-headline-lg: 2.25rem;
+  --linha-headline-lg: 2.5rem;
+  --texto-headline-lg-mobile: 1.75rem;
+  --linha-headline-lg-mobile: 2rem;
+  --texto-headline-md: 1.625rem;
+  --linha-headline-md: 2rem;
+  --texto-title-lg: 1.375rem;
+  --linha-title-lg: 1.875rem;
+  --texto-title-md: 1.125rem;
+  --linha-title-md: 1.625rem;
+  --texto-body-lg: 1.125rem;
+  --linha-body-lg: 1.75rem;
+  --texto-body-md: 1rem;
+  --linha-body-md: 1.625rem;
+  --texto-label-lg: 1rem;
+  --linha-label-lg: 1.25rem;
+  --texto-label-md: 0.8125rem;
+  --linha-label-md: 1.125rem;
+  --texto-label-sm: 0.75rem;
+  --linha-label-sm: 1rem;
+  --texto-code-md: 0.875rem;
+  --linha-code-md: 1.375rem;
+
+  /* Espaçamento (base 8px) */
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 16px;
+  --espaco-lg: 24px;
+  --espaco-xl: 32px;
+  --espaco-section: 64px;
+  --espaco-section-lg: 96px;
+
+  /* Cantos */
+  --raio-none: 0px;
+  --raio-xs: 4px;
+  --raio-sm: 8px;
+  --raio-md: 12px;
+  --raio-lg: 16px;
+  --raio-full: 9999px;
+
+  /* Movimento */
+  --tempo-estado: 150ms;
+  --curva-estado: ease-out;
+  --tempo-entrada: 220ms;
+  --curva-entrada: cubic-bezier(0.2, 0, 0, 1);
+  --tempo-trama: 400ms;
+  --curva-trama: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Largura e toque */
+  --largura-max: 1160px;
+  --alvo-toque: 44px;
+
+  /* Paleta decorativa de ondas (uso restrito em display/SVG) */
+  --cor-jade: #238467;
+  --cor-petroleo: #2f6f5e;
+  --cor-menta: #6abfa8;
+
+  /* Tema claro (padrão) */
+  --cor-primaria: #1b6a53;
+  --cor-primaria-hover: #2f6f5e;
+  --cor-sobre-primaria: #ffffff;
+  --cor-primaria-container: #d8efe6;
+  --cor-sobre-primaria-container: #002117;
+  --cor-superficie: #f9f8f4;
+  --cor-superficie-baixa: #f4f0ea;
+  --cor-superficie-media: #e6e2dc;
+  --cor-sobre-superficie: #34332f;
+  --cor-sobre-superficie-suave: #484742;
+  --cor-borda-foco: #605e5a;
+  --cor-borda: #c9c6c0;
+  --cor-erro-container: #ffdad6;
+  --cor-sobre-erro-container: #410002;
+
+  /* Painel de terminal (acompanha o tema claro/escuro) */
+  --cor-terminal-fundo: #e6e2dc;
+  --cor-terminal-barra: #f4f0ea;
+  --cor-terminal-texto: #34332f;
+  --cor-terminal-texto-suave: #484742;
+  --cor-terminal-destaque: #1b6a53;
+  --cor-terminal-borda: #c9c6c0;
+  --cor-terminal-hover: #d8efe6;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --cor-primaria: #6abfa8;
+    --cor-primaria-hover: #81d6be;
+    --cor-sobre-primaria: #002117;
+    --cor-primaria-container: #003829;
+    --cor-sobre-primaria-container: #a7f2d4;
+    --cor-superficie: #201f1b;
+    --cor-superficie-baixa: #292823;
+    --cor-superficie-media: #31302c;
+    --cor-sobre-superficie: #eeece5;
+    --cor-sobre-superficie-suave: #c9c6c0;
+    --cor-borda-foco: #93908b;
+    --cor-borda: #484742;
+    --cor-erro-container: #93000a;
+    --cor-sobre-erro-container: #ffdad6;
+    --cor-terminal-fundo: #31302c;
+    --cor-terminal-barra: #292823;
+    --cor-terminal-texto: #eeece5;
+    --cor-terminal-texto-suave: #c9c6c0;
+    --cor-terminal-destaque: #6abfa8;
+    --cor-terminal-borda: #484742;
+    --cor-terminal-hover: #3d3c37;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --cor-primaria: #6abfa8;
+  --cor-primaria-hover: #81d6be;
+  --cor-sobre-primaria: #002117;
+  --cor-primaria-container: #003829;
+  --cor-sobre-primaria-container: #a7f2d4;
+  --cor-superficie: #201f1b;
+  --cor-superficie-baixa: #292823;
+  --cor-superficie-media: #31302c;
+  --cor-sobre-superficie: #eeece5;
+  --cor-sobre-superficie-suave: #c9c6c0;
+  --cor-borda-foco: #93908b;
+  --cor-borda: #484742;
+  --cor-erro-container: #93000a;
+  --cor-sobre-erro-container: #ffdad6;
+  --cor-terminal-fundo: #31302c;
+  --cor-terminal-barra: #292823;
+  --cor-terminal-texto: #eeece5;
+  --cor-terminal-texto-suave: #c9c6c0;
+  --cor-terminal-destaque: #6abfa8;
+  --cor-terminal-borda: #484742;
+  --cor-terminal-hover: #3d3c37;
+  color-scheme: dark;
+}

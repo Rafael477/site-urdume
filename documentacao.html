@@ -80,142 +80,7 @@
             Tudo o que você precisa para começar seu primeiro projeto com o Urdume — um <strong>scaffold</strong> (estrutura externa que organiza o projeto antes de construir) — em poucos minutos no computador.
           </p>
 
-          <div class="package-card" aria-labelledby="package-title">
-            <div>
-              <div class="package-meta">
-                <span id="package-version-badge" class="pill-badge">Versão v6.1.0</span>
-                <span class="pill-badge pill-neutral">Pacote oficial (.zip)</span>
-              </div>
-              <h2 id="package-title" class="package-name">urdume-v6_1_0.zip</h2>
-              <p class="package-desc">
-                Use sempre o arquivo compactado do lançamento — nunca o <em>Source code</em> gerado automaticamente pelo GitHub. Consulte data e tamanho exatos na página de lançamento.
-              </p>
-            </div>
-
-            <div class="package-actions">
-              <a
-                id="package-download-link"
-                class="btn btn-primary"
-                href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true">download</span>
-                <span id="package-download-label">Baixar pacote v6.1.0</span>
-              </a>
-              <span class="external-note">Download direto do lançamento no GitHub</span>
-            </div>
-          </div>
-
-          <div class="mobile-alert" role="note" aria-label="Aviso para quem está no celular">
-            <div class="mobile-alert-head">
-              <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
-              <span>Está no celular? O pacote é para usar no computador.</span>
-            </div>
-            <p class="package-desc">
-              Copie o endereço abaixo e envie para você mesmo abrir depois no computador, onde vai descompactar a pasta e conversar com o agente de IA.
-            </p>
-            <div class="copy-row">
-              <label class="sr-only" for="package-url-input">Endereço para abrir no computador</label>
-              <input
-                id="package-url-input"
-                class="copy-input"
-                type="text"
-                readonly
-                value="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
-              >
-              <button id="copy-url-btn" class="btn btn-secondary" type="button">
-                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                <span id="copy-url-label">Copiar endereço</span>
-              </button>
-            </div>
-            <p id="copy-url-feedback" class="copy-feedback" aria-live="polite"></p>
-          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Pré-requisitos -->
-    <section id="prerequisitos" class="page-section">
-      <div class="container">
-        <span class="section-kicker">Antes de abrir o pacote</span>
-        <h2 class="section-title">O que instalar primeiro</h2>
-        <p class="section-lead">
-          Para o Urdume rodar bem no seu computador, você precisa de três programas gratuitos e de uma ferramenta de IA compatível.
-        </p>
-
-        <div class="req-grid">
-          <article class="req-card">
-            <span class="pill-badge">Obrigatório</span>
-            <h3>Git</h3>
-            <p>Guarda o histórico de versões do projeto no seu computador (no Windows, use o Git for Windows).</p>
-          </article>
-
-          <article class="req-card">
-            <span class="pill-badge">Obrigatório</span>
-            <h3>Node.js (LTS)</h3>
-            <p>Instale a versão LTS (suporte de longo prazo) para validar o design e rodar verificações.</p>
-          </article>
-
-          <article class="req-card">
-            <span class="pill-badge">Obrigatório</span>
-            <h3>Python 3</h3>
-            <p>Usado pelos scripts de organização e checagem do próprio projeto.</p>
-          </article>
-
-          <article class="req-card">
-            <span class="pill-badge">Escolha 1</span>
-            <h3>Agente compatível</h3>
-            <p>Claude Code, Codex, Grok Build ou Antigravity.</p>
-          </article>
-        </div>
-
-        <p class="tools-note">
-          As ferramentas compatíveis são citadas apenas pelo nome, para referência de uso — não há parceria oficial entre o Urdume e seus fabricantes.
-        </p>
-      </div>
-    </section>
-
-    <!-- Primeiros passos -->
-    <section id="primeiros-passos" class="page-section">
-      <div class="container">
-        <span class="section-kicker">Do zip à primeira conversa</span>
-        <h2 class="section-title">Primeiros passos</h2>
-        <p class="section-lead">
-          Quatro passos curtos para sair do arquivo baixado e iniciar seu projeto com especificação antes do código.
-        </p>
-
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num">01</span>
-            <div>
-              <h3>Baixe e descompacte o pacote</h3>
-              <p>Baixe <code>urdume-v6_1_0.zip</code> e extraia em uma pasta com o nome do seu projeto. Não clone o repositório do Urdume.</p>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <span class="step-num">02</span>
-            <div>
-              <h3>Abra a raiz da pasta no seu agente</h3>
-              <p>Abra sempre a pasta inteira do projeto (nunca apenas a subpasta <code>app/</code>) para que o agente encontre todas as regras e skills.</p>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <span class="step-num">03</span>
-            <div>
-              <h3>Ative o projeto</h3>
-              <p>Comece uma conversa nova e confirme a ativação como projeto novo (ou adoção de um código existente). O agente prepara os repositórios locais e o primeiro ponto de restauração.</p>
-            </div>
-          </li>
-
-          <li class="step-item">
-            <span class="step-num">04</span>
-            <div>
-              <h3>Abra o planejador local e comece</h3>
-              <p>Dentro da pasta do projeto, abra o arquivo <code>tools/central.html</code> no navegador com dois cliques, preencha a fase <em>Por quê</em> na aba Planejar e cole o texto na conversa com o agente.</p>
-            </div>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -327,6 +192,154 @@
         </div>
       </div>
     </section>
+
+    <!-- Pacote mais recente -->
+    <section id="pacote" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Download oficial</span>
+        <h2 class="section-title">Baixe o pacote do Urdume</h2>
+        <p class="section-lead">
+          Sempre escolha o arquivo <code>.zip</code> do lançamento mais recente para iniciar um projeto novo no computador.
+        </p>
+
+        <div class="package-card" aria-labelledby="package-title">
+          <div>
+            <div class="package-meta">
+              <span id="package-version-badge" class="pill-badge">Versão v6.1.0</span>
+              <span class="pill-badge pill-neutral">Pacote oficial (.zip)</span>
+            </div>
+            <h2 id="package-title" class="package-name">urdume-v6_1_0.zip</h2>
+            <p class="package-desc">
+              Use sempre o arquivo compactado do lançamento — nunca o <em>Source code</em> gerado automaticamente pelo GitHub. Consulte data e tamanho exatos na página de lançamento.
+            </p>
+          </div>
+
+          <div class="package-actions">
+            <a
+              id="package-download-link"
+              class="btn btn-primary"
+              href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
+              <span id="package-download-label">Baixar pacote v6.1.0</span>
+            </a>
+            <span class="external-note">Download direto do lançamento no GitHub</span>
+          </div>
+        </div>
+
+        <div class="mobile-alert" role="note" aria-label="Aviso para quem está no celular">
+          <div class="mobile-alert-head">
+            <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+            <span>Está no celular? O pacote é para usar no computador.</span>
+          </div>
+          <p class="package-desc">
+            Copie o endereço abaixo e envie para você mesmo abrir depois no computador, onde vai descompactar a pasta e conversar com o agente de IA.
+          </p>
+          <div class="copy-row">
+            <label class="sr-only" for="package-url-input">Endereço para abrir no computador</label>
+            <input
+              id="package-url-input"
+              class="copy-input"
+              type="text"
+              readonly
+              value="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
+            >
+            <button id="copy-url-btn" class="btn btn-secondary" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+              <span id="copy-url-label">Copiar endereço</span>
+            </button>
+          </div>
+          <p id="copy-url-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pré-requisitos -->
+    <section id="prerequisitos" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Antes de abrir o pacote</span>
+        <h2 class="section-title">O que instalar primeiro</h2>
+        <p class="section-lead">
+          Para o Urdume rodar bem no seu computador, você precisa de três programas gratuitos e de uma ferramenta de IA compatível.
+        </p>
+
+        <div class="req-grid">
+          <article class="req-card">
+            <span class="pill-badge">Obrigatório</span>
+            <h3>Git</h3>
+            <p>Guarda o histórico de versões do projeto no seu computador (no Windows, use o Git for Windows).</p>
+          </article>
+
+          <article class="req-card">
+            <span class="pill-badge">Obrigatório</span>
+            <h3>Node.js (LTS)</h3>
+            <p>Instale a versão LTS (suporte de longo prazo) para validar o design e rodar verificações.</p>
+          </article>
+
+          <article class="req-card">
+            <span class="pill-badge">Obrigatório</span>
+            <h3>Python 3</h3>
+            <p>Usado pelos scripts de organização e checagem do próprio projeto.</p>
+          </article>
+
+          <article class="req-card">
+            <span class="pill-badge">Escolha 1</span>
+            <h3>Agente compatível</h3>
+            <p>Claude Code, Codex, Grok Build ou Antigravity.</p>
+          </article>
+        </div>
+
+        <p class="tools-note">
+          As ferramentas compatíveis são citadas apenas pelo nome, para referência de uso — não há parceria oficial entre o Urdume e seus fabricantes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Primeiros passos -->
+    <section id="primeiros-passos" class="page-section">
+      <div class="container">
+        <span class="section-kicker">Do zip à primeira conversa</span>
+        <h2 class="section-title">Primeiros passos</h2>
+        <p class="section-lead">
+          Quatro passos curtos para sair do arquivo baixado e iniciar seu projeto com especificação antes do código.
+        </p>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Baixe e descompacte o pacote</h3>
+              <p>Baixe <code>urdume-v6_1_0.zip</code> e extraia em uma pasta com o nome do seu projeto. Não clone o repositório do Urdume.</p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Abra a raiz da pasta no seu agente</h3>
+              <p>Abra sempre a pasta inteira do projeto (nunca apenas a subpasta <code>app/</code>) para que o agente encontre todas as regras e skills.</p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Ative o projeto</h3>
+              <p>Comece uma conversa nova e confirme a ativação como projeto novo (ou adoção de um código existente). O agente prepara os repositórios locais e o primeiro ponto de restauração.</p>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Abra o planejador local e comece</h3>
+              <p>Dentro da pasta do projeto, abra o arquivo <code>tools/central.html</code> no navegador com dois cliques, preencha a fase <em>Por quê</em> na aba Planejar e cole o texto na conversa com o agente.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">

@@ -146,14 +146,18 @@ export function initMotion() {
     }
   };
 
-  const applyGlobalMotion = (paused) => {
-    globalPaused = paused;
-    document.body.classList.toggle('reduced-motion', paused);
+  const syncGlobalButton = (paused) => {
     if (globalBtn && globalIcon && globalLabel) {
       globalBtn.setAttribute('aria-pressed', String(paused));
       globalIcon.textContent = paused ? 'replay' : 'pause_circle';
       globalLabel.textContent = paused ? 'Retomar animações' : 'Pausar animações';
     }
+  };
+
+  const applyGlobalMotion = (paused) => {
+    globalPaused = paused;
+    document.body.classList.toggle('reduced-motion', paused);
+    syncGlobalButton(paused);
     if (paused) {
       clearTimer();
       convState = nextConversationState(convState, 'SHOW_FULL');
@@ -184,6 +188,7 @@ export function initMotion() {
       if (convState.paused) {
         globalPaused = false;
         document.body.classList.remove('reduced-motion');
+        syncGlobalButton(false);
         if (convState.showFull) {
           convState = nextConversationState(convState, 'REPLAY');
         } else {
@@ -203,11 +208,7 @@ export function initMotion() {
     termReplayBtn.addEventListener('click', () => {
       globalPaused = false;
       document.body.classList.remove('reduced-motion');
-      if (globalBtn && globalIcon && globalLabel) {
-        globalBtn.setAttribute('aria-pressed', 'false');
-        globalIcon.textContent = 'pause_circle';
-        globalLabel.textContent = 'Pausar animações';
-      }
+      syncGlobalButton(false);
       convState = nextConversationState(convState, 'REPLAY');
       renderConversation();
       startTimer();

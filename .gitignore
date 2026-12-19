@@ -9,7 +9,9 @@ __MACOSX/
 Thumbs.db
 *.log
 
-# Stack: site estático puro (nenhuma entrada extra além das do sistema)
+# Stack: site estático puro (evita cache Python de testes locais)
+__pycache__/
+*.py[cod]
 
 # Local tooling, never published
 AGENTS.md

@@ -11,6 +11,7 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 - Controle global para pausar ou retomar todas as animações e suporte automático à preferência de menos movimento do aparelho.
 - Logos, ícone do navegador e fontes/ícones locais em formato `woff2`, sem requisições a servidores externos.
 - Testes automatizados de lógica e de verificação da página inicial.
+- Página de Documentação com pacote oficial (`urdume-v6_1_0.zip`), aviso e cópia de endereço para celular (com fallback selecionável), pré-requisitos, primeiros passos numerados e estante de ebooks (manual em PDF e livro *guIA* marcado como em breve).
 
 ## [0.1.0] - 2026-12-19
 

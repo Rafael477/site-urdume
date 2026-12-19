@@ -2,6 +2,18 @@
 
 Todas as mudanças relevantes deste projeto são registradas aqui.
 
+## [1.1.1] - 2026-12-19
+
+### Alterado
+
+- Cabeçalhos de abertura (subtítulo, título e descrição) padronizados em **Documentação**, **Versões**, **FAQ** e **Sobre** com o mesmo modelo visual de **Recursos**.
+- Na página de **Documentação**, a seção **Estante de ebooks** foi movida para o topo, logo abaixo do título principal e antes da área de download do pacote `.zip`.
+
+### Corrigido
+
+- Selos de versão (`.pill-badge`) padronizados na folha de estilo compartilhada, corrigindo a exibição do destaque da última versão na página inicial.
+- Removidas regras CSS duplicadas e classes antigas de abertura nas folhas de estilo internas (`-145` linhas).
+
 ## [1.1.0] - 2026-12-19
 
 ### Adicionado

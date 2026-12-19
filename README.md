@@ -67,7 +67,7 @@ Porta de entrada clara e acessível do Urdume para curiosos, alunos e usuários 
 
 ## Versão atual
 
-1.1.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+1.1.1. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Este projeto foi criado com Urdume
 

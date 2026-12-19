@@ -1,0 +1,273 @@
+/* Estilos compartilhados para Recursos, FAQ, Sobre e 404 */
+.inner-hero {
+  padding-block: var(--espaco-xl) var(--espaco-lg);
+}
+
+@media (min-width: 1024px) {
+  .inner-hero {
+    padding-block: var(--espaco-section) var(--espaco-xl);
+  }
+}
+
+.inner-hero-frame {
+  border-left: 2px solid var(--cor-sobre-superficie);
+  border-bottom: 2px solid var(--cor-sobre-superficie);
+  padding-left: var(--espaco-md);
+  padding-bottom: var(--espaco-xl);
+  padding-top: var(--espaco-sm);
+}
+
+@media (min-width: 768px) {
+  .inner-hero-frame {
+    padding-left: var(--espaco-xl);
+  }
+}
+
+/* Abas da Central de Ferramentas (melhoria progressiva) */
+.central-demo {
+  margin-top: var(--espaco-xl);
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-lg);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-sm) var(--espaco-lg);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  background-color: var(--cor-superficie-baixa);
+  color: var(--cor-sobre-superficie);
+  font-family: var(--fonte-display);
+  font-size: var(--texto-label-lg);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--tempo-estado) var(--curva-estado),
+    border-color var(--tempo-estado) var(--curva-estado),
+    color var(--tempo-estado) var(--curva-estado);
+}
+
+.tab-btn:hover {
+  border-color: var(--cor-primaria);
+}
+
+.tab-btn[aria-selected='true'] {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+.tab-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.tab-panel {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-superficie-baixa);
+  padding: var(--espaco-xl);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+}
+
+@media (min-width: 768px) {
+  .tab-panel {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.tab-panel h3 {
+  margin: 0 0 var(--espaco-xs);
+  font-family: var(--fonte-corpo);
+  font-size: var(--texto-title-lg);
+  color: var(--cor-sobre-superficie);
+}
+
+.tab-panel p {
+  margin: 0 0 var(--espaco-md);
+  color: var(--cor-sobre-superficie-suave);
+}
+
+.sim-screen {
+  border: 1px solid var(--cor-terminal-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-terminal-fundo);
+  color: var(--cor-terminal-texto);
+  padding: var(--espaco-lg);
+  font-family: var(--fonte-codigo);
+  font-size: var(--texto-code-md);
+  line-height: var(--linha-code-md);
+}
+
+.sim-screen-title {
+  display: block;
+  margin-bottom: var(--espaco-sm);
+  padding-bottom: var(--espaco-xs);
+  border-bottom: 1px solid var(--cor-terminal-borda);
+  font-size: var(--texto-label-sm);
+  font-weight: 500;
+  color: var(--cor-terminal-destaque);
+}
+
+.sim-screen ul {
+  margin: 0;
+  padding-left: var(--espaco-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  color: var(--cor-terminal-texto-suave);
+}
+
+/* FAQ (acordeão nativo com details/summary) */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin-top: var(--espaco-lg);
+}
+
+.faq-item {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-superficie-baixa);
+  overflow: hidden;
+}
+
+.faq-item[open] {
+  border-color: var(--cor-primaria);
+}
+
+.faq-item[open] .faq-question .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+.faq-more {
+  margin-top: var(--espaco-lg);
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-lg);
+  font-family: var(--fonte-corpo);
+  font-size: var(--texto-title-md);
+  font-weight: 600;
+  color: var(--cor-sobre-superficie);
+  cursor: pointer;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  background-color: var(--cor-superficie-media);
+}
+
+.faq-answer {
+  padding: 0 var(--espaco-lg) var(--espaco-lg);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-sobre-superficie-suave);
+}
+
+.faq-answer p {
+  margin: var(--espaco-md) 0 0;
+  max-width: 68ch;
+}
+
+/* Sobre */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+  margin-top: var(--espaco-lg);
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about-card {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-superficie-baixa);
+  padding: var(--espaco-xl);
+}
+
+.about-card h2 {
+  margin: 0 0 var(--espaco-sm);
+  font-family: var(--fonte-display);
+  font-size: var(--texto-headline-md);
+  line-height: var(--linha-headline-md);
+  text-transform: uppercase;
+  color: var(--cor-primaria);
+}
+
+.about-card p {
+  margin: 0 0 var(--espaco-sm);
+  color: var(--cor-sobre-superficie-suave);
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Página 404 */
+.error-wrap {
+  padding-block: var(--espaco-section);
+}
+
+.error-card {
+  max-width: 680px;
+  margin-inline: auto;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-superficie-baixa);
+  padding: var(--espaco-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  align-items: flex-start;
+}
+
+.error-code {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-display-lg);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.error-card h1 {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: var(--texto-headline-lg-mobile);
+  line-height: var(--linha-headline-lg-mobile);
+  text-transform: uppercase;
+  color: var(--cor-sobre-superficie);
+}
+
+.error-card p {
+  margin: 0;
+  color: var(--cor-sobre-superficie-suave);
+}

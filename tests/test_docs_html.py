@@ -33,12 +33,15 @@ class DocsHtmlTests(unittest.TestCase):
         self.assertIn('id="package-url-input"', self.html)
         self.assertIn('id="copy-url-btn"', self.html)
         self.assertIn('readonly', self.html)
+        self.assertIn('id="mobile-package-alert"', self.html)
+        self.assertIn('hidden', self.html.split('id="mobile-package-alert"', 1)[1].split('>', 1)[0])
 
     def test_exibe_estante_com_manual_e_livro_guia(self):
         self.assertIn('Manual do Urdume', self.html)
-        self.assertIn('manual-urdume-v6_1_0.pdf', self.html)
+        self.assertIn('Manual indisponível no momento', self.html)
         self.assertIn('Vibe Coding Sensato: guIA do Desenvolvedor Moderno', self.html)
-        self.assertIn('urdume-v6_1_0.zip', self.html)
+        self.assertIn('Pacote temporariamente indisponível', self.html)
+        self.assertNotIn('releases/download', self.html)
         self.assertNotIn('/archive/', self.html)
 
     def test_livro_guia_aparece_em_breve_sem_link_quebrado(self):

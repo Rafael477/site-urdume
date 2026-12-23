@@ -1,7 +1,6 @@
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
 import {
-  RELEASES_FALLBACK_URL,
   filterAndSortVersions,
   searchVersions,
   formatDatePtBr,
@@ -82,11 +81,13 @@ function buildVersionNode(entry, isLatest) {
   body.appendChild(groups);
 
   const actions = createEl('div', 'version-actions');
-  const pkgLink = createEl('a', 'btn btn-primary');
-  pkgLink.href = entry.pacote;
-  pkgLink.appendChild(createIcon('download'));
-  pkgLink.appendChild(createEl('span', '', `Baixar pacote v${entry.numero}`));
-  actions.appendChild(pkgLink);
+  if (entry.pacote) {
+    const pkgLink = createEl('a', 'btn btn-primary');
+    pkgLink.href = entry.pacote;
+    pkgLink.appendChild(createIcon('download'));
+    pkgLink.appendChild(createEl('span', '', `Baixar pacote v${entry.numero}`));
+    actions.appendChild(pkgLink);
+  }
 
   if (entry.manual) {
     const manualLink = createEl('a', 'btn btn-secondary');
@@ -96,6 +97,16 @@ function buildVersionNode(entry, isLatest) {
     manualLink.appendChild(createIcon('menu_book'));
     manualLink.appendChild(createEl('span', '', 'Baixar manual (PDF)'));
     actions.appendChild(manualLink);
+  }
+
+  if (!entry.pacote && !entry.manual) {
+    actions.appendChild(
+      createEl(
+        'p',
+        'version-download-unavailable',
+        'Downloads temporariamente indisponíveis para esta versão.'
+      )
+    );
   }
 
   body.appendChild(actions);
@@ -188,18 +199,48 @@ function hydrateDocsPage(latest) {
   const downloadLink = document.getElementById('package-download-link');
   const downloadLabel = document.getElementById('package-download-label');
   const urlInput = document.getElementById('package-url-input');
+  const mobileAlert = document.getElementById('mobile-package-alert');
   const manualLink = document.getElementById('manual-download-link');
   const manualVersion = document.getElementById('manual-version-value');
 
   if (badge) badge.textContent = `Versão v${latest.numero}`;
-  if (title) {
+  if (title && latest.pacote) {
     const filename = latest.pacote.split('/').pop();
     if (filename) title.textContent = filename;
+  } else if (title) {
+    title.textContent = 'Pacote temporariamente indisponível';
   }
-  if (downloadLink) downloadLink.href = latest.pacote;
-  if (downloadLabel) downloadLabel.textContent = `Baixar pacote v${latest.numero}`;
-  if (urlInput) urlInput.value = latest.pacote;
-  if (manualLink && latest.manual) manualLink.href = latest.manual;
+  if (downloadLink) {
+    if (latest.pacote) {
+      downloadLink.href = latest.pacote;
+      downloadLink.classList.remove('btn-disabled');
+      downloadLink.removeAttribute('aria-disabled');
+    } else {
+      downloadLink.removeAttribute('href');
+      downloadLink.classList.add('btn-disabled');
+      downloadLink.setAttribute('aria-disabled', 'true');
+    }
+  }
+  if (downloadLabel) {
+    downloadLabel.textContent = latest.pacote
+      ? `Baixar pacote v${latest.numero}`
+      : 'Download indisponível no momento';
+  }
+  if (urlInput && latest.pacote) urlInput.value = latest.pacote;
+  if (mobileAlert) mobileAlert.hidden = !latest.pacote;
+  if (manualLink) {
+    if (latest.manual) {
+      manualLink.href = latest.manual;
+      manualLink.classList.remove('btn-disabled');
+      manualLink.removeAttribute('aria-disabled');
+      manualLink.querySelector('span:last-child').textContent = 'Baixar manual (PDF)';
+    } else {
+      manualLink.removeAttribute('href');
+      manualLink.classList.add('btn-disabled');
+      manualLink.setAttribute('aria-disabled', 'true');
+      manualLink.querySelector('span:last-child').textContent = 'Manual indisponível no momento';
+    }
+  }
   if (manualVersion) manualVersion.textContent = `v${latest.numero}`;
 }
 
@@ -212,10 +253,6 @@ export async function initVersions() {
     hydrateDocsPage(latest);
   } catch {
     showVersionsError();
-    const fallbackLinks = document.querySelectorAll('[data-releases-fallback]');
-    fallbackLinks.forEach((link) => {
-      link.href = RELEASES_FALLBACK_URL;
-    });
   }
 }
 

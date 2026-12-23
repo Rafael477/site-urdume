@@ -82,6 +82,22 @@ test('permite versao sem manual proprio', () => {
   assert.equal(list[0].manual, null);
 });
 
+test('mantem historico quando os downloads oficiais nao estao disponiveis', () => {
+  const list = filterAndSortVersions([
+    {
+      numero: '6.1.0',
+      data: '2026-12-18',
+      pacote: null,
+      manual: null,
+      mudancas: { adicionado: ['Historico preservado'] },
+    },
+  ]);
+  assert.equal(list.length, 1);
+  assert.equal(list[0].pacote, null);
+  assert.equal(list[0].manual, null);
+  assert.equal(list[0].mudancas.adicionado[0], 'Historico preservado');
+});
+
 test('filtra versoes por palavra nas mudancas e numero', () => {
   const list = filterAndSortVersions([
     {

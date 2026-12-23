@@ -23,10 +23,9 @@ class VersionsHtmlTests(unittest.TestCase):
         self.assertIn('href="versoes.html"', self.index)
         self.assertIn('href="versoes.html"', self.docs)
 
-    def test_possui_fallback_para_releases_no_github(self):
-        url = 'https://github.com/gustavoguanabara/urdume/releases'
-        self.assertIn(url, self.versoes)
-        self.assertIn(url, self.index)
+    def test_fallbacks_apontam_para_informacao_local_de_disponibilidade(self):
+        self.assertIn('href="documentacao.html#pacote"', self.versoes)
+        self.assertIn('href="documentacao.html#pacote"', self.index)
         self.assertIn('id="versions-error"', self.versoes)
 
     def test_versoes_html_possui_busca_estado_vazio_e_zero_cdns(self):
@@ -39,6 +38,10 @@ class VersionsHtmlTests(unittest.TestCase):
     def test_versions_json_contem_6_1_0_real(self):
         self.assertEqual(self.versions_json['versoes'][0]['numero'], '6.1.0')
         self.assertEqual(self.versions_json['versoes'][0]['data'], '2026-12-18')
+        self.assertIsNone(self.versions_json['versoes'][0]['pacote'])
+        self.assertIsNone(self.versions_json['versoes'][0]['manual'])
+        self.assertNotIn('releases/download', self.docs)
+        self.assertIn('Download indisponível no momento', self.docs)
 
     def test_workflow_valida_testes_e_links_antes_do_deploy(self):
         yml = DEPLOY_YML.read_text(encoding='utf-8')

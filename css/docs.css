@@ -62,6 +62,10 @@
   gap: var(--espaco-sm);
 }
 
+.mobile-alert[hidden] {
+  display: none;
+}
+
 .mobile-alert-head {
   display: flex;
   align-items: center;

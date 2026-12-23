@@ -216,6 +216,12 @@
   border-top: 1px solid var(--cor-borda);
 }
 
+.version-download-unavailable {
+  margin: 0;
+  color: var(--cor-sobre-superficie-suave);
+  align-self: center;
+}
+
 /* Avisos de erro / vazio */
 .versions-alert {
   margin-top: var(--espaco-lg);

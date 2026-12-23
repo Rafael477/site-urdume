@@ -124,23 +124,21 @@
                 </div>
                 <div>
                   <dt>Páginas</dt>
-                  <dd>Consulte no lançamento</dd>
+                  <dd>Indisponível no momento</dd>
                 </div>
                 <div>
                   <dt>Tamanho</dt>
-                  <dd>Consulte no lançamento</dd>
+                  <dd>Indisponível no momento</dd>
                 </div>
               </dl>
 
               <a
                 id="manual-download-link"
-                class="btn btn-primary"
-                href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/manual-urdume-v6_1_0.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                class="btn btn-primary btn-disabled"
+                aria-disabled="true"
               >
                 <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
-                <span>Baixar manual (PDF)</span>
+                <span>Manual indisponível no momento</span>
               </a>
             </div>
           </article>
@@ -196,10 +194,10 @@
     <!-- Pacote mais recente -->
     <section id="pacote" class="page-section">
       <div class="container">
-        <span class="section-kicker">Download oficial</span>
-        <h2 class="section-title">Baixe o pacote do Urdume</h2>
+        <span class="section-kicker">Pacote oficial</span>
+        <h2 class="section-title">Pacote do Urdume</h2>
         <p class="section-lead">
-          Sempre escolha o arquivo <code>.zip</code> do lançamento mais recente para iniciar um projeto novo no computador.
+          Consulte aqui o estado do pacote mais recente. O endereço oficial de download ainda não está disponível.
         </p>
 
         <div class="package-card" aria-labelledby="package-title">
@@ -208,26 +206,26 @@
               <span id="package-version-badge" class="pill-badge">Versão v6.1.0</span>
               <span class="pill-badge pill-neutral">Pacote oficial (.zip)</span>
             </div>
-            <h2 id="package-title" class="package-name">urdume-v6_1_0.zip</h2>
+            <h2 id="package-title" class="package-name">Pacote temporariamente indisponível</h2>
             <p class="package-desc">
-              Use sempre o arquivo compactado do lançamento — nunca o <em>Source code</em> gerado automaticamente pelo GitHub. Consulte data e tamanho exatos na página de lançamento.
+              Os links de download publicados anteriormente não estão acessíveis. O pacote será disponibilizado aqui quando houver um endereço oficial válido.
             </p>
           </div>
 
           <div class="package-actions">
             <a
               id="package-download-link"
-              class="btn btn-primary"
-              href="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
+              class="btn btn-primary btn-disabled"
+              aria-disabled="true"
             >
               <span class="material-symbols-outlined" aria-hidden="true">download</span>
-              <span id="package-download-label">Baixar pacote v6.1.0</span>
+              <span id="package-download-label">Download indisponível no momento</span>
             </a>
-            <span class="external-note">Download direto do lançamento no GitHub</span>
+            <span class="external-note">O botão será ativado quando o endereço oficial estiver disponível.</span>
           </div>
         </div>
 
-        <div class="mobile-alert" role="note" aria-label="Aviso para quem está no celular">
+        <div id="mobile-package-alert" class="mobile-alert" role="note" aria-label="Aviso para quem está no celular" hidden>
           <div class="mobile-alert-head">
             <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
             <span>Está no celular? O pacote é para usar no computador.</span>
@@ -242,7 +240,7 @@
               class="copy-input"
               type="text"
               readonly
-              value="https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip"
+              value=""
             >
             <button id="copy-url-btn" class="btn btn-secondary" type="button">
               <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>

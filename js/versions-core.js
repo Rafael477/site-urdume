@@ -1,9 +1,6 @@
 const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-export const RELEASES_FALLBACK_URL =
-  'https://github.com/gustavoguanabara/urdume/releases';
-
 export function parseSemver(version) {
   if (typeof version !== 'string') return null;
   const match = SEMVER_RE.exec(version.trim());
@@ -38,7 +35,7 @@ export function isValidVersionEntry(entry) {
   if (!entry || typeof entry !== 'object') return false;
   if (!parseSemver(entry.numero)) return false;
   if (typeof entry.data !== 'string' || !DATE_RE.test(entry.data.trim())) return false;
-  if (!isOfficialPackageUrl(entry.pacote)) return false;
+  if (entry.pacote !== null && !isOfficialPackageUrl(entry.pacote)) return false;
   const numLower = entry.numero.toLowerCase();
   if (numLower.includes('não lançado') || numLower.includes('nao lancado')) {
     return false;
@@ -66,7 +63,7 @@ export function filterAndSortVersions(rawList) {
     .map((entry) => ({
       numero: entry.numero.trim(),
       data: entry.data.trim(),
-      pacote: entry.pacote.trim(),
+      pacote: isOfficialPackageUrl(entry.pacote) ? entry.pacote.trim() : null,
       manual:
         typeof entry.manual === 'string' && entry.manual.startsWith('https://')
           ? entry.manual.trim()

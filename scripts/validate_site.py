@@ -45,7 +45,11 @@ def validate_versions_payload(payload: Any) -> tuple[list[dict[str, Any]], list[
             errors.append(f'Versao {numero}: data ausente ou fora do formato AAAA-MM-DD ({data!r}).')
             continue
 
-        if not isinstance(pacote, str) or '/archive/' in pacote.lower() or not PACKAGE_RE.match(pacote.strip()):
+        if pacote is not None and (
+            not isinstance(pacote, str)
+            or '/archive/' in pacote.lower()
+            or not PACKAGE_RE.match(pacote.strip())
+        ):
             errors.append(f'Versao {numero}: URL de pacote invalida ({pacote!r}).')
             continue
 
@@ -115,7 +119,7 @@ def validate_site(
         link_errors = 0
         seen: set[str] = set()
         for entry in valid:
-            urls = [entry['pacote']]
+            urls = [entry['pacote']] if entry.get('pacote') else []
             if entry.get('manual'):
                 urls.append(entry['manual'])
             for url in urls:

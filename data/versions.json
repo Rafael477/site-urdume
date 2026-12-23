@@ -3,8 +3,8 @@
     {
       "numero": "6.1.0",
       "data": "2026-12-18",
-      "pacote": "https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/urdume-v6_1_0.zip",
-      "manual": "https://github.com/gustavoguanabara/urdume/releases/download/v6.1.0/manual-urdume-v6_1_0.pdf",
+      "pacote": null,
+      "manual": null,
       "mudancas": {
         "adicionado": [
           "Verificação automática de cobertura entre requisitos, critérios de aceitação, testes e alterações no código.",

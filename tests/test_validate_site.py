@@ -36,19 +36,28 @@ class ValidateSiteTests(unittest.TestCase):
         self.assertEqual(valid, [])
         self.assertEqual(len(errors), 3)
 
-    def test_bloqueia_link_que_falha_ou_exige_login(self):
+    def test_pula_validacao_de_link_ausente_sem_falhar(self):
+        checked = []
         code, messages = validate_site.validate_site(
             APP_ROOT / 'data' / 'versions.json',
             check_links=True,
-            url_checker=lambda url: (
-                (False, 'redirecionou para login') if url.endswith('.zip') else (False, 'HTTP 404')
-            ),
+            url_checker=lambda url: checked.append(url) or (False, 'HTTP 404'),
         )
-        self.assertEqual(code, 1)
-        joined = '\n'.join(messages)
-        self.assertIn('link inacessivel sem login', joined)
-        self.assertIn('redirecionou para login', joined)
-        self.assertIn('HTTP 404', joined)
+        self.assertEqual(code, 0)
+        self.assertEqual(checked, [])
+        self.assertIn('1 versao(oes) valida(s)', messages[0])
+
+    def test_rejeita_url_de_pacote_invalida_se_informada(self):
+        payload = {
+            'versoes': [{
+                'numero': '6.1.0',
+                'data': '2026-12-18',
+                'pacote': 'https://github.com/example/repo/archive/main.zip',
+            }]
+        }
+        valid, errors = validate_site.validate_versions_payload(payload)
+        self.assertEqual(valid, [])
+        self.assertIn('URL de pacote invalida', errors[0])
 
     def test_aprova_arquivo_valido_com_links_publicos(self):
         code, messages = validate_site.validate_site(
